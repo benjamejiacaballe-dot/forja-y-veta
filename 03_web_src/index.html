@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forja y Veta | Muebles en madera y metal a medida en Salta Capital</title>
+  <meta name="description" content="Muebles a medida en madera maciza y acero estructural, estructuras grandes en casa y arreglos de soldadura a domicilio en Salta Capital. Precios de referencia en pesos argentinos.">
+  <meta name="theme-color" content="#17191C">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="canonical" href="https://forjayveta.cloud.run/">
+
+  <!-- Open Graph para Facebook y WhatsApp -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:title" content="Forja y Veta | Muebles y estructuras en madera y metal">
+  <meta property="og:description" content="Trabajos a medida en Salta Capital sin local ni talles estándar: muebles, pérgolas, entrepisos livianos y soldadura a domicilio con precios en pesos.">
+  <meta property="og:url" content="https://forjayveta.cloud.run/">
+  <meta property="og:image" content="https://forjayveta.cloud.run/assets/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Tipografía industrial (Archivo Black + Archivo + IBM Plex Mono) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- MapLibre GL JS (sin clave API, estilo personalizado OpenFreeMap) -->
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="/styles/main.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "Forja y Veta",
+    "description": "Carpintería en madera y metal a medida, estructuras grandes en el hogar y arreglos de soldadura a domicilio en Salta Capital. No realizamos puertas ni portones.",
+    "areaServed": {
+      "@type": "City",
+      "name": "Salta Capital, Argentina"
+    },
+    "openingHours": "Mo-Sa 09:00-19:00",
+    "priceRange": "$$"
+  }
+  </script>
+</head>
+<body>
+  <!-- HERO MONUMENTAL (6 pasos premium) -->
+  <header id="inicio" class="hero">
+    <div class="hero-top">
+      <a href="#inicio" class="brand-mark" aria-label="Forja y Veta inicio">
+        <img src="/assets/logo.svg" alt="Monograma Forja y Veta" width="34" height="34">
+        <span>Forja y Veta</span>
+      </a>
+      <nav class="hero-nav" aria-label="Navegación principal">
+        <a href="#trabajos">Trabajos</a>
+        <a href="#armador">Armador</a>
+        <a href="#cotizador">Cotizador</a>
+        <a href="#cobertura">Cobertura</a>
+      </nav>
+    </div>
+
+    <div class="hero-stage">
+      <h1 class="hero-wordmark" aria-label="Forja y Veta">
+        <span>Forja y</span>
+        <span>Veta</span>
+      </h1>
+      <div class="hero-product-wrap" id="hero-parallax">
+        <img
+          src="/assets/hero-mesa.webp"
+          alt="Mesa de comedor artesanal en madera maciza y estructura de acero negro mate soldado"
+          class="hero-product-img"
+          width="1344"
+          height="756"
+          fetchpriority="high"
+        >
+      </div>
+    </div>
+
+    <div class="hero-glass-bar" role="group" aria-label="Acciones principales">
+      <a href="#cotizador" class="btn btn-primary">Cotizar trabajo</a>
+      <a href="#trabajos" class="btn btn-text">Ver catálogo</a>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-corner-left">
+        <p class="hero-tagline">Muebles, estructuras y soldadura en madera y metal.</p>
+        <p class="hero-sub">Salta Capital, Argentina. Sin taller al público: a medida en tu casa.</p>
+      </div>
+      <button type="button" class="hero-rate-btn" id="open-rate-sheet" aria-label="Ver detalle del tipo de cambio de referencia">
+        <span class="hero-rate-value" id="hero-blue-value">Dólar blue $1.705</span>
+        <span class="hero-rate-label" id="hero-blue-date">Ref. ARS al 23/12/2026</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- CATÁLOGO EDITORIAL CON PRECIOS ARS -->
+    <section id="trabajos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Trabajos y referencias en pesos</h2>
+          <p class="section-lead">Valores orientativos calculados en pesos argentinos al dólar blue de referencia. Cada pieza se dimensiona desde cero para tu espacio real.</p>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-tabs" role="group" aria-label="Filtrar trabajos por categoría">
+            <button type="button" class="filter-btn" data-filter="todos" aria-pressed="true">Todos</button>
+            <button type="button" class="filter-btn" data-filter="muebles" aria-pressed="false">Muebles</button>
+            <button type="button" class="filter-btn" data-filter="estructuras" aria-pressed="false">Estructuras grandes</button>
+            <button type="button" class="filter-btn" data-filter="soldadura" aria-pressed="false">Soldadura a domicilio</button>
+          </div>
+          <span class="filter-meta mono" id="catalog-rate-note">Base dólar blue $1.705</span>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid" aria-live="polite">
+          <!-- Renderizado dinámicamente desde siteConfig.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ARMADOR INTERACTIVO DE PIEZA, MATERIALES, RESISTENCIA Y BENEFICIOS -->
+    <section id="armador" class="section section-deep">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Armá tu pieza y compará materiales</h2>
+          <p class="section-lead">Tocá botones para elegir qué buscás, sumar madera o acero, cambiar el perfil estructural y añadir extras. Mirá cómo varían la resistencia, los beneficios y el rango en pesos al instante.</p>
+        </div>
+
+        <div class="bld-grid">
+          <div class="bld-controls">
+            <div class="bld-group">
+              <span class="bld-label">Qué pieza buscás</span>
+              <div class="bld-chip-row" id="bld-pieces" role="group" aria-label="Tipo de pieza"></div>
+            </div>
+
+            <div class="bld-group">
+              <span class="bld-label">Combinación base</span>
+              <div class="bld-modes-row" id="bld-modes" role="group" aria-label="Combinación de materiales"></div>
+            </div>
+
+            <div class="bld-group" id="bld-wood-group">
+              <span class="bld-label">Especie de madera</span>
+              <div class="bld-chip-row" id="bld-woods" role="group" aria-label="Especie de madera"></div>
+            </div>
+
+            <div class="bld-group" id="bld-steel-group">
+              <span class="bld-label">Perfil de acero</span>
+              <div class="bld-chip-row" id="bld-steels" role="group" aria-label="Perfil de acero"></div>
+            </div>
+
+            <div class="bld-group">
+              <span class="bld-label">Añadir extras en un toque</span>
+              <div class="bld-addon-row" id="bld-addons" role="group" aria-label="Extras estructurales y terminaciones"></div>
+            </div>
+          </div>
+
+          <aside class="bld-panel" aria-live="polite" aria-label="Ficha técnica y resistencia estimada">
+            <div class="bld-preview-head">
+              <img id="bld-preview-img" src="/assets/escritorio.webp" alt="Escritorio a medida en madera y acero" width="1000" height="750">
+              <div>
+                <h3 id="bld-preview-title">Escritorios y estaciones de trabajo</h3>
+                <p id="bld-preview-combo" class="bld-combo-text">Madera + Metal + Paraíso macizo + Caño 50×50</p>
+              </div>
+            </div>
+
+            <div class="bld-load-banner">
+              <span>Capacidad orientativa</span>
+              <strong class="mono" id="bld-load-value">Hasta 175 kg distribuidos</strong>
+            </div>
+
+            <div class="bld-meters" id="bld-meters"></div>
+
+            <div class="bld-benefits-wrap">
+              <h4>Por qué conviene esta combinación</h4>
+              <ul id="bld-benefits"></ul>
+            </div>
+
+            <div class="bld-price-footer">
+              <div>
+                <span class="bld-price-label">Rango estimado en pesos</span>
+                <strong class="mono bld-price-value" id="bld-price-range">Calculando...</strong>
+              </div>
+              <button type="button" class="btn btn-primary" id="bld-send-to-quote">Usar esta configuración en el cotizador</button>
+            </div>
+          </aside>
+        </div>
+
+        <div class="bld-compare-wrap">
+          <h3 class="bld-compare-title">Comparativa frente a frente</h3>
+          <div class="bld-compare-grid" id="bld-compare"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODALIDAD A MEDIDA Y A DOMICILIO -->
+    <section id="modalidad" class="section">
+      <div class="container">
+        <div class="modality-grid">
+          <div class="modality-intro">
+            <h2 class="section-title">Sin taller físico ni talles estándar</h2>
+            <p class="section-lead" style="margin-top: 1.15rem;">Trabajamos por proyecto, optimizando costos de estructura para volcar el presupuesto a buena madera, caño de espesor real y terminaciones parejas.</p>
+            <p class="exclusion-note"><strong>Alcance claro:</strong> No fabricamos ni reparamos puertas ni portones. Nos dedicamos exclusivamente a muebles, estructuras habitables y arreglos de soldadura en el domicilio.</p>
+          </div>
+
+          <ul class="modality-list">
+            <li class="modality-row">
+              <span class="modality-key">Dónde se construye</span>
+              <p class="modality-val">Las piezas de mobiliario se fabrican en talleres alquilados bajo pedido. Las estructuras grandes (pérgolas, galerías, entrepisos livianos, escaleras y divisiones) y las reparaciones de soldadura se ejecutan directamente en tu casa.</p>
+            </li>
+            <li class="modality-row">
+              <span class="modality-key">Medidas reales</span>
+              <p class="modality-val">No manejamos catálogos con talles fijos. Si ya tenés las dimensiones las cotizamos enseguida; si preferís, coordinamos una visita técnica en Salta Capital para medir y revisar apoyos.</p>
+            </li>
+            <li class="modality-row">
+              <span class="modality-key">Cómo se calcula el precio</span>
+              <p class="modality-val">Mostramos rangos de referencia en pesos argentinos vinculados al dólar blue para que tengas una idea honesta antes de escribir. Al aprobar el diseño y los materiales, el valor queda cerrado por escrito.</p>
+            </li>
+            <li class="modality-row">
+              <span class="modality-key">Pago y seña</span>
+              <p class="modality-val">Se reserva fecha y compra de materiales (madera y acero) con seña acordada por transferencia. El saldo se abona contra entrega e instalación terminada.</p>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- COTIZADOR GUIADO EN 3 PASOS -->
+    <section id="cotizador" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Cotizá tu trabajo en 3 pasos</h2>
+          <p class="section-lead">Armá tu consulta desde el celular o escritorio para obtener un rango estimado en pesos y el mensaje listo para WhatsApp.</p>
+        </div>
+
+        <div class="quote-layout">
+          <div class="quote-panel">
+            <div class="stepper" role="tablist" aria-label="Pasos del cotizador">
+              <button type="button" class="step-tab is-active" id="tab-step-1" data-step="1" role="tab" aria-selected="true" aria-controls="panel-step-1">Paso 1: Trabajo</button>
+              <button type="button" class="step-tab" id="tab-step-2" data-step="2" role="tab" aria-selected="false" aria-controls="panel-step-2">Paso 2: Medidas</button>
+              <button type="button" class="step-tab" id="tab-step-3" data-step="3" role="tab" aria-selected="false" aria-controls="panel-step-3">Paso 3: Zona y envío</button>
+            </div>
+
+            <form id="quote-form" novalidate>
+              <!-- Campo antispam honeypot oculto -->
+              <div class="sr-only" aria-hidden="true">
+                <label for="company_website">No completar este campo</label>
+                <input type="text" id="company_website" name="company_website" tabindex="-1" autocomplete="off">
+              </div>
+
+              <!-- PASO 1 -->
+              <div class="quote-step is-active" id="panel-step-1" role="tabpanel" aria-labelledby="tab-step-1">
+                <h3 class="step-heading">Elegí qué querés hacer</h3>
+                <p class="step-desc">Todos los rubros se trabajan a medida. Recordá que no realizamos puertas ni portones.</p>
+                <div class="service-picker" id="service-picker" role="radiogroup" aria-label="Tipo de trabajo">
+                  <!-- Renderizado por app.js -->
+                </div>
+                <p class="field-error" id="err-step-1" role="alert"></p>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-text" id="btn-reset-quote-1">Reiniciar</button>
+                  <button type="button" class="btn btn-primary" data-next="2">Siguiente: Medidas</button>
+                </div>
+              </div>
+
+              <!-- PASO 2 -->
+              <div class="quote-step" id="panel-step-2" role="tabpanel" aria-labelledby="tab-step-2">
+                <h3 class="step-heading">Medidas y materiales</h3>
+                <p class="step-desc">Indicá dimensiones aproximadas en centímetros o marcá visita técnica si preferís que midamos en tu domicilio.</p>
+
+                <label class="checkbox-row" for="needs-visit">
+                  <input type="checkbox" id="needs-visit" name="needsVisit">
+                  <span>Prefiero visita para medir en mi casa (sin medidas cargadas aún)</span>
+                </label>
+
+                <div class="form-grid-3" id="dims-group">
+                  <div class="field">
+                    <label for="width-cm">Largo / ancho (cm)</label>
+                    <input type="number" id="width-cm" name="widthCm" inputmode="numeric" min="20" max="1200" step="1" placeholder="180">
+                  </div>
+                  <div class="field">
+                    <label for="depth-cm">Profundidad / lado (cm)</label>
+                    <input type="number" id="depth-cm" name="depthCm" inputmode="numeric" min="20" max="1200" step="1" placeholder="90">
+                  </div>
+                  <div class="field">
+                    <label for="height-cm">Alto (cm, opcional)</label>
+                    <input type="number" id="height-cm" name="heightCm" inputmode="numeric" min="20" max="600" step="1" placeholder="75">
+                  </div>
+                </div>
+
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="wood-type">Tipo de madera</label>
+                    <select id="wood-type" name="woodType"></select>
+                  </div>
+                  <div class="field">
+                    <label for="metal-finish">Terminación del metal</label>
+                    <select id="metal-finish" name="metalFinish"></select>
+                  </div>
+                </div>
+
+                <p class="field-error" id="err-step-2" role="alert"></p>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-ghost" data-prev="1">Volver</button>
+                  <button type="button" class="btn btn-primary" data-next="3">Siguiente: Zona y resumen</button>
+                </div>
+              </div>
+
+              <!-- PASO 3 -->
+              <div class="quote-step" id="panel-step-3" role="tabpanel" aria-labelledby="tab-step-3">
+                <h3 class="step-heading">Zona de Salta y detalles finales</h3>
+                <p class="step-desc">Con estos datos calculamos el rango actualizado en pesos y armamos el mensaje listo para WhatsApp.</p>
+
+                <div class="field">
+                  <label for="neighborhood">Barrio o zona en Salta</label>
+                  <input type="text" id="neighborhood" name="neighborhood" maxlength="80" placeholder="Ej. Tres Cerritos, Centro, Grand Bourg, San Lorenzo" required>
+                </div>
+
+                <div class="field">
+                  <label for="notes">Detalle breve o idea (opcional)</label>
+                  <textarea id="notes" name="notes" maxlength="400" placeholder="Contame si hay escaleras, si necesitás apoyo a pared, color de madera o fecha estimada."></textarea>
+                </div>
+
+                <p class="field-error" id="err-step-3" role="alert"></p>
+                <div class="step-nav">
+                  <button type="button" class="btn btn-ghost" data-prev="2">Volver</button>
+                  <button type="submit" class="btn btn-primary" id="btn-submit-quote">Calcular rango y preparar mensaje</button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="quote-summary" aria-label="Resumen de presupuesto">
+            <h3 class="summary-title">Resumen de tu consulta</h3>
+            <ul class="summary-rows">
+              <li><span>Trabajo</span><strong id="sum-service">Mesas de comedor y ratonas</strong></li>
+              <li><span>Combinación</span><strong id="sum-mode">Madera + Metal</strong></li>
+              <li><span>Medidas</span><strong id="sum-dims">180 x 90 x 75 cm</strong></li>
+              <li><span>Madera</span><strong id="sum-wood">Pino cepillado y protegido</strong></li>
+              <li><span>Metal</span><strong id="sum-metal">Hierro negro mate</strong></li>
+              <li><span>Extras</span><strong id="sum-addons">Ninguno adicional</strong></li>
+              <li><span>Zona</span><strong id="sum-zone">A completar</strong></li>
+            </ul>
+
+            <div class="summary-estimate">
+              <p class="summary-estimate-label">Rango orientativo en pesos argentinos</p>
+              <p class="summary-estimate-value" id="sum-range">Calculando...</p>
+              <p class="summary-disclaimer" id="sum-rate-info">Referencia al dólar blue. El precio cerrado se confirma al revisar fotos o visita.</p>
+            </div>
+
+            <div class="message-preview" id="message-preview" aria-label="Vista previa del mensaje para WhatsApp"></div>
+
+            <div class="summary-actions">
+              <button type="button" class="btn btn-primary" id="btn-whatsapp-action">Copiar mensaje para WhatsApp</button>
+              <button type="button" class="btn btn-ghost" id="btn-reset-quote-2">Vaciar consulta</button>
+            </div>
+            <p class="wa-status-note" id="wa-status-note">El número nuevo de WhatsApp se activará pronto en este mismo botón.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAPA DE COBERTURA PERSONALIZADO EN SALTA CAPITAL -->
+    <section id="cobertura" class="map-section section-deep">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 0;">
+          <h2 class="section-title">Cobertura en Salta Capital</h2>
+          <p class="section-lead">Al no tener taller fijo al público, vamos directo a tu domicilio para medir, soldar o instalar muebles y estructuras en Salta Capital y localidades cercanas.</p>
+        </div>
+      </div>
+
+      <div class="map-wrap">
+        <div id="salta-map" role="region" aria-label="Mapa de cobertura de Forja y Veta en Salta Capital, Argentina"></div>
+        <div class="map-card">
+          <h3>Forja y Veta</h3>
+          <p><strong>Salta Capital, Argentina</strong></p>
+          <p>Sin local al público: trabajos a domicilio y en obra.</p>
+          <p class="mono" style="color: var(--text-primary); margin-top: 0.45rem;">Lunes a Sábado, 09:00 a 19:00</p>
+          <p style="font-size: 0.82rem; margin-top: 0.45rem;">Zonas frecuentes: Centro, Tres Cerritos, Grand Bourg, Zona Norte y Sur, San Lorenzo, Vaqueros y Cerrillos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PREGUNTAS FRECUENTES -->
+    <section id="preguntas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Preguntas frecuentes</h2>
+          <p class="section-lead">Respuestas claras sobre cómo trabajamos, cómo se calculan los precios y qué trabajos tomamos.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>
+              <span>¿Tienen taller o showroom para ir a ver muebles?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">No contamos con taller ni local al público. Fabricamos las piezas de mobiliario en talleres alquilados bajo pedido, y construimos estructuras grandes o arreglos de soldadura directamente en tu domicilio en Salta Capital.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Hacen puertas o portones?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">No. Excluimos puertas y portones de nuestra oferta para concentrarnos en mesas, escritorios, estanterías, barras e islas, mobiliario a propuesta, estructuras grandes (pérgolas, galerías, entrepisos livianos, escaleras y divisiones) y soldadura de reparación o refuerzo.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Cómo se actualizan los precios de referencia en pesos?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Todos los rangos publicados se calculan automáticamente a partir del valor de referencia del dólar blue cargado para el emprendimiento. Al enviarnos tu medida o coordinar visita, confirmamos el valor final cerrado en pesos argentinos.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Necesito tener las medidas exactas para consultar?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">No hace falta. En el cotizador podés cargar medidas aproximadas para ver el rango estimado, o marcar la opción de visita para medir directamente en tu casa antes de definir el presupuesto final.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>¿Qué necesito para hacer un arreglo de soldadura a domicilio?</span>
+              <span class="faq-toggle" aria-hidden="true">+</span>
+            </summary>
+            <p class="faq-answer">Una toma de corriente cercana, acceso despejado al mueble o estructura a reforzar y una foto previa para llevar el electrodo o material exacto que corresponda.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#inicio" class="brand-mark">
+            <img src="/assets/logo.svg" alt="Forja y Veta" width="32" height="32">
+            <span>Forja y Veta</span>
+          </a>
+          <p class="section-lead" style="margin-top: 0.9rem; font-size: 0.92rem;">Carpintería en madera y metal a medida, estructuras en casa y soldadura a domicilio en Salta Capital, Argentina.</p>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Secciones</h3>
+          <ul class="footer-links">
+            <li><a href="#trabajos">Trabajos y precios ARS</a></li>
+            <li><a href="#armador">Armador y materiales</a></li>
+            <li><a href="#modalidad">Modalidad a medida</a></li>
+            <li><a href="#cotizador">Cotizador en 3 pasos</a></li>
+            <li><a href="#cobertura">Mapa de cobertura</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-heading">Información y legales</h3>
+          <ul class="footer-links">
+            <li><a href="/privacidad">Política de privacidad</a></li>
+            <li><a href="/terminos">Términos y condiciones</a></li>
+            <li><a href="/cookies">Aviso de cookies</a></li>
+            <li><a href="#preguntas">Preguntas frecuentes</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>Forja y Veta. Salta Capital, Argentina.</span>
+        <span class="mono" id="footer-contact-note">Instagram @forjayveta</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB (Floating Action Button) -->
+  <button type="button" class="fab-quote" id="fab-quote" aria-label="Ir al cotizador de trabajos">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 20h16"></path>
+      <path d="M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19l-4 1 1-4z"></path>
+    </svg>
+  </button>
+
+  <!-- Tab bar fija inferior solo en móvil -->
+  <nav class="mobile-tabbar" aria-label="Navegación móvil">
+    <a href="#inicio" class="tabbar-link is-active" data-tab="inicio">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+      <span>Inicio</span>
+    </a>
+    <a href="#armador" class="tabbar-link" data-tab="armador">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6"></rect><path d="M6 10v10M18 10v10M6 15h12"></path></svg>
+      <span>Armar</span>
+    </a>
+    <a href="#cotizador" class="tabbar-link" data-tab="cotizador">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h4M8 16h8"></path></svg>
+      <span>Cotizar</span>
+    </a>
+    <button type="button" class="tabbar-link" id="open-menu-sheet" aria-expanded="false" aria-controls="info-sheet">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+      <span>Más</span>
+    </button>
+  </nav>
+
+  <!-- Bottom sheet deslizable -->
+  <div class="sheet-backdrop" id="sheet-backdrop"></div>
+  <div class="bottom-sheet" id="info-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-header">
+      <h3 id="sheet-title">Precios y cobertura</h3>
+      <button type="button" class="btn btn-text" id="close-info-sheet">Cerrar</button>
+    </div>
+
+    <div class="sheet-block">
+      <p style="margin: 0 0 0.35rem; font-weight: 700;">Referencia dólar blue</p>
+      <p class="mono" id="sheet-blue-detail" style="margin: 0; color: var(--accent);">1 USD = $1.705 ARS (23/12/2026)</p>
+      <p style="margin: 0.45rem 0 0; font-size: 0.88rem; color: var(--text-secondary);">Los valores del catálogo se redondean al millar más cercano y sirven como orientación previa a la cotización cerrada.</p>
+    </div>
+
+    <div class="sheet-block">
+      <p style="margin: 0 0 0.55rem; font-weight: 700;">Filtro rápido del catálogo</p>
+      <div class="filter-tabs">
+        <button type="button" class="filter-btn" data-sheet-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-sheet-filter="muebles">Muebles</button>
+        <button type="button" class="filter-btn" data-sheet-filter="estructuras">Estructuras</button>
+        <button type="button" class="filter-btn" data-sheet-filter="soldadura">Soldadura</button>
+      </div>
+    </div>
+
+    <div class="sheet-block" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+      <a href="#cobertura" class="btn btn-ghost" id="sheet-go-map">Ver mapa Salta Capital</a>
+      <a href="#cotizador" class="btn btn-primary" id="sheet-go-quote">Ir al cotizador</a>
+    </div>
+  </div>
+
+  <!-- Snackbar para avisos y deshacer -->
+  <div class="snackbar" id="snackbar" role="status" aria-live="polite">
+    <span id="snackbar-text">Listo</span>
+    <button type="button" class="snackbar-action" id="snackbar-action" hidden>Deshacer</button>
+  </div>
+
+  <!-- Aviso de cookies (Video 6, ítem 5) -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Aviso de cookies">
+    <p>Almacenamiento técnico local para tu borrador. <a href="/cookies">Ver detalle</a>.</p>
+    <div class="cookie-actions">
+      <button type="button" class="btn btn-primary cookie-btn" id="cookie-accept">Aceptar</button>
+      <button type="button" class="btn btn-ghost cookie-btn" id="cookie-essential">Esenciales</button>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous" defer></script>
+  <script src="/scripts/siteConfig.js" defer></script>
+  <script src="/mapa/salta-map.js" defer></script>
+  <script src="/scripts/app.js" defer></script>
+  <script src="/scripts/builder.js" defer></script>
+</body>
+</html>

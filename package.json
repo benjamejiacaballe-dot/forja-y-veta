@@ -1,0 +1,18 @@
+{
+  "name": "forja-y-veta-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Landing page a medida y cotizador interactivo de Forja y Veta (Salta Capital, Argentina).",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check 03_web_src/scripts/siteConfig.js && node --check 03_web_src/scripts/builder.js && node --check 03_web_src/scripts/app.js && node --check 03_web_src/mapa/salta-map.js"
+  },
+  "dependencies": {
+    "compression": "^1.8.0",
+    "express": "^5.1.0"
+  }
+}

@@ -1,0 +1,12 @@
+.git/
+.env
+.env.*
+!.env.example
+node_modules/.cache/
+.cache/
+coverage/
+*.map
+*.log
+01_contexto/
+02_diseno_y_ux/
+04_redes_y_automatizacion/
