@@ -118,9 +118,17 @@ const MATERIAL_MODES = Object.freeze({
 });
 
 const STEEL_PROFILES = Object.freeze({
-  cano_30: { label: 'Caño estructural 30x30 mm', factor: 1.0 },
-  cano_50: { label: 'Caño reforzado 50x50 / 60x40 mm', factor: 1.12 },
+  cano_30: { label: 'Caño estructural 30×30 mm', factor: 1.0 },
+  cano_50: { label: 'Caño reforzado 50×50 / 60×40 mm', factor: 1.12 },
   perfil_upn: { label: 'Perfil estructural UPN / IPN', factor: 1.28 },
+});
+
+const WOOD_TONES = Object.freeze({
+  natural_mate: { label: 'Natural mate' },
+  roble_miel: { label: 'Roble miel' },
+  nogal_clasico: { label: 'Nogal clásico' },
+  lapacho_oscuro: { label: 'Lapacho oscuro' },
+  a_definir: { label: 'A definir' },
 });
 
 const BUILDER_ADDONS = Object.freeze({
@@ -129,6 +137,8 @@ const BUILDER_ADDONS = Object.freeze({
   crucetas: { label: 'Crucetas de refuerzo', usd: 35 },
   tratamiento_ext: { label: 'Protección exterior UV y antióxido', usd: 45 },
   estante_apoyapies: { label: 'Estante inferior / apoyapiés', usd: 42 },
+  doble_espesor: { label: 'Tapa doble espesor (40 mm)', usd: 52 },
+  bandeja_teclado: { label: 'Bandeja deslizable / cajón metálico', usd: 34 },
 });
 
 const ALLOWED_EVENTS = new Set([
@@ -136,6 +146,8 @@ const ALLOWED_EVENTS = new Set([
   'quote_submitted',
   'whatsapp_copy',
   'catalog_filter',
+  'builder_preset',
+  'builder_interact',
 ]);
 
 // Utilidad de logging estructurado JSON (Video 2, control 10)
@@ -324,14 +336,29 @@ app.post('/api/quote-estimate', (req, res) => {
   }
 
   const woodKey = sanitizeText(body.woodType, 32);
+  const woodToneKey = sanitizeText(body.woodTone, 32);
   const metalKey = sanitizeText(body.metalFinish, 32);
   const modeKey = sanitizeText(body.materialMode, 32);
   const profileKey = sanitizeText(body.steelProfile, 32);
 
-  const wood = WOOD_OPTIONS[woodKey] || WOOD_OPTIONS.a_definir;
-  const metal = METAL_OPTIONS[metalKey] || METAL_OPTIONS.a_definir;
   const materialMode = MATERIAL_MODES[modeKey] || MATERIAL_MODES.madera_metal;
-  const steelProfile = modeKey === 'solo_madera' ? null : (STEEL_PROFILES[profileKey] || STEEL_PROFILES.cano_30);
+  const resolvedModeKey = MATERIAL_MODES[modeKey] ? modeKey : 'madera_metal';
+  const wood = resolvedModeKey === 'solo_metal'
+    ? WOOD_OPTIONS.sin_madera
+    : (WOOD_OPTIONS[woodKey] || WOOD_OPTIONS.a_definir);
+  const resolvedWoodKey = resolvedModeKey === 'solo_metal'
+    ? 'sin_madera'
+    : (WOOD_OPTIONS[woodKey] ? woodKey : 'a_definir');
+  const woodToneEntry = resolvedWoodKey !== 'sin_madera' && woodToneKey && WOOD_TONES[woodToneKey] && woodToneKey !== 'a_definir'
+    ? WOOD_TONES[woodToneKey]
+    : null;
+  const woodToneLabel = woodToneEntry ? woodToneEntry.label : null;
+  const metal = resolvedModeKey === 'solo_madera'
+    ? METAL_OPTIONS.a_definir
+    : (METAL_OPTIONS[metalKey] || METAL_OPTIONS.a_definir);
+  const steelProfile = resolvedModeKey === 'solo_madera'
+    ? null
+    : (STEEL_PROFILES[profileKey] || STEEL_PROFILES.cano_30);
 
   const rawAddons = Array.isArray(body.addons) ? body.addons : [];
   const selectedAddons = [];
@@ -370,7 +397,7 @@ app.post('/api/quote-estimate', (req, res) => {
     `Trabajo: ${service.name}`,
     `Combinación: ${materialMode.label}`,
     `Medidas: ${dimsText}`,
-    `Madera: ${wood.label}`,
+    `Madera: ${wood.label}${woodToneLabel ? ` (${woodToneLabel})` : ''}`,
     `Metal: ${metal.label}${steelProfile ? ` (${steelProfile.label})` : ''}`,
     `Extras: ${addonNames}`,
     `Zona / Barrio: ${neighborhood}, Salta Capital`,
@@ -404,6 +431,7 @@ app.post('/api/quote-estimate', (req, res) => {
     rangeFormatted: `${formatArs(minArs)} a ${formatArs(maxArs)}`,
     dimensionsLabel: dimsText,
     woodLabel: wood.label,
+    woodToneLabel,
     metalLabel: metal.label,
     neighborhood,
     notes,
@@ -497,12 +525,16 @@ app.use((req, res) => {
 // 13. Manejador global seguro de errores (Video 2, control 8)
 app.use((err, _req, res, _next) => {
   const isBadJson = err && err.type === 'entity.parse.failed';
-  logEvent(isBadJson ? 'warn' : 'error', {
-    event: isBadJson ? 'invalid_json_payload' : 'server_error',
+  const isTooLarge = err && err.type === 'entity.too.large';
+  logEvent(isBadJson || isTooLarge ? 'warn' : 'error', {
+    event: isBadJson ? 'invalid_json_payload' : (isTooLarge ? 'payload_too_large' : 'server_error'),
     code: err?.code || 'ERR',
   });
   if (isBadJson) {
     return res.status(400).json({ error: 'Formato de solicitud inválido.' });
+  }
+  if (isTooLarge) {
+    return res.status(413).json({ error: 'La solicitud excede el tamaño permitido.' });
   }
   return res.status(500).json({ error: 'Ocurrió un error. Intenta nuevamente.' });
 });

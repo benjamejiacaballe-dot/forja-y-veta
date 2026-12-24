@@ -53,6 +53,7 @@
       </a>
       <nav class="hero-nav" aria-label="Navegación principal">
         <a href="#trabajos">Trabajos</a>
+        <a href="#proyectos">Ejemplos</a>
         <a href="#armador">Armador</a>
         <a href="#cotizador">Cotizador</a>
         <a href="#cobertura">Cobertura</a>
@@ -118,12 +119,33 @@
       </div>
     </section>
 
-    <!-- ARMADOR INTERACTIVO DE PIEZA, MATERIALES, RESISTENCIA Y BENEFICIOS -->
-    <section id="armador" class="section section-deep">
+    <!-- GALERÍA DE 12 PROYECTOS DE REFERENCIA EN SALTA CAPITAL -->
+    <section id="proyectos" class="section section-deep">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">12 proyectos de referencia en Salta</h2>
+          <p class="section-lead">Inspirate en configuraciones reales con medidas, maderas, perfiles y rango estimado en pesos. Cargá cualquiera en el armador para ajustarlo o pasalo directo al cotizador.</p>
+        </div>
+
+        <div class="filter-row">
+          <div class="filter-tabs" id="examples-filters" role="group" aria-label="Filtrar ejemplos por ambiente">
+            <!-- Renderizado dinámicamente desde examples.js -->
+          </div>
+          <span class="filter-meta mono">Excluimos puertas y portones</span>
+        </div>
+
+        <div class="examples-grid" id="examples-grid" aria-live="polite">
+          <!-- Renderizado dinámicamente desde examples.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ARMADOR INTERACTIVO DE PIEZA, PLANO TÉCNICO Y MATERIALES -->
+    <section id="armador" class="section">
       <div class="container">
         <div class="section-header">
           <h2 class="section-title">Armá tu pieza y compará materiales</h2>
-          <p class="section-lead">Tocá botones para elegir qué buscás, sumar madera o acero, cambiar el perfil estructural y añadir extras. Mirá cómo varían la resistencia, los beneficios y el rango en pesos al instante.</p>
+          <p class="section-lead">Elegí rubro, combinación, tono de madera, terminación metálica, medidas reales y extras. El plano técnico, el peso, la resistencia y el rango en pesos se actualizan en el acto.</p>
         </div>
 
         <div class="bld-grid">
@@ -143,9 +165,25 @@
               <div class="bld-chip-row" id="bld-woods" role="group" aria-label="Especie de madera"></div>
             </div>
 
+            <div class="bld-group" id="bld-wood-tones-group">
+              <span class="bld-label">Tono de la madera</span>
+              <div class="bld-swatch-row" id="bld-wood-tones" role="group" aria-label="Tono visual de la madera"></div>
+            </div>
+
             <div class="bld-group" id="bld-steel-group">
               <span class="bld-label">Perfil de acero</span>
               <div class="bld-chip-row" id="bld-steels" role="group" aria-label="Perfil de acero"></div>
+            </div>
+
+            <div class="bld-group" id="bld-metal-group">
+              <span class="bld-label">Terminación del metal</span>
+              <div class="bld-swatch-row" id="bld-metal-finishes" role="group" aria-label="Terminación visual del metal"></div>
+            </div>
+
+            <div class="bld-group" id="bld-sliders-group">
+              <span class="bld-label">Medidas reales en centímetros</span>
+              <div class="bld-sliders" id="bld-sliders"></div>
+              <p class="bld-onsite-note" id="bld-onsite-note" hidden>Medida en obra: en arreglos de soldadura a domicilio revisamos espesores, uniones y largo exacto en el lugar antes de confirmar el presupuesto cerrado.</p>
             </div>
 
             <div class="bld-group">
@@ -154,14 +192,23 @@
             </div>
           </div>
 
-          <aside class="bld-panel" aria-live="polite" aria-label="Ficha técnica y resistencia estimada">
-            <div class="bld-preview-head">
-              <img id="bld-preview-img" src="/assets/escritorio.webp" alt="Escritorio a medida en madera y acero" width="1000" height="750">
+          <aside class="bld-panel" aria-live="polite" aria-label="Plano técnico, ficha y resistencia estimada">
+            <div class="bld-preview-bar">
               <div>
                 <h3 id="bld-preview-title">Escritorios y estaciones de trabajo</h3>
-                <p id="bld-preview-combo" class="bld-combo-text">Madera + Metal + Paraíso macizo + Caño 50×50</p>
+                <p id="bld-preview-combo" class="bld-combo-text">Madera + Metal + Paraíso macizo (Natural mate) + Caño 50×50</p>
+              </div>
+              <div class="bld-view-toggle" role="group" aria-label="Modo de vista previa">
+                <button type="button" class="bld-view-btn" data-preview-mode="blueprint" aria-pressed="true">Plano técnico</button>
+                <button type="button" class="bld-view-btn" data-preview-mode="photo" aria-pressed="false">Foto de referencia</button>
               </div>
             </div>
+
+            <div class="bld-preview-stage" id="bld-preview-stage">
+              <!-- SVG técnico generado por createElementNS o foto de referencia -->
+            </div>
+
+            <dl class="bld-specs-grid" id="bld-specs" aria-label="Especificaciones técnicas orientativas"></dl>
 
             <div class="bld-load-banner">
               <span>Capacidad orientativa</span>
@@ -186,14 +233,20 @@
         </div>
 
         <div class="bld-compare-wrap">
-          <h3 class="bld-compare-title">Comparativa frente a frente</h3>
+          <div class="bld-compare-head-row">
+            <h3 class="bld-compare-title">Comparativa frente a frente</h3>
+            <div class="bld-compare-tabs" id="bld-compare-tabs" role="tablist" aria-label="Modo de comparativa">
+              <button type="button" class="bld-comp-tab is-active" data-compare-tab="modes" role="tab" aria-selected="true">Madera + Metal vs Solo Madera vs Solo Metal</button>
+              <button type="button" class="bld-comp-tab" data-compare-tab="woods" role="tab" aria-selected="false">Pino vs Paraíso vs Petiribí / Lapacho</button>
+            </div>
+          </div>
           <div class="bld-compare-grid" id="bld-compare"></div>
         </div>
       </div>
     </section>
 
     <!-- MODALIDAD A MEDIDA Y A DOMICILIO -->
-    <section id="modalidad" class="section">
+    <section id="modalidad" class="section section-deep">
       <div class="container">
         <div class="modality-grid">
           <div class="modality-intro">
@@ -447,6 +500,7 @@
           <h3 class="footer-heading">Secciones</h3>
           <ul class="footer-links">
             <li><a href="#trabajos">Trabajos y precios ARS</a></li>
+            <li><a href="#proyectos">Ejemplos de proyectos</a></li>
             <li><a href="#armador">Armador y materiales</a></li>
             <li><a href="#modalidad">Modalidad a medida</a></li>
             <li><a href="#cotizador">Cotizador en 3 pasos</a></li>
@@ -550,6 +604,7 @@
   <script src="/scripts/siteConfig.js" defer></script>
   <script src="/mapa/salta-map.js" defer></script>
   <script src="/scripts/app.js" defer></script>
+  <script src="/scripts/examples.js" defer></script>
   <script src="/scripts/builder.js" defer></script>
 </body>
 </html>

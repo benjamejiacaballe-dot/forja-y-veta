@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check 03_web_src/scripts/siteConfig.js && node --check 03_web_src/scripts/builder.js && node --check 03_web_src/scripts/app.js && node --check 03_web_src/mapa/salta-map.js"
+    "check": "node --check server.js && node --check 03_web_src/scripts/siteConfig.js && node --check 03_web_src/scripts/examples.js && node --check 03_web_src/scripts/builder.js && node --check 03_web_src/scripts/app.js && node --check 03_web_src/mapa/salta-map.js"
   },
   "dependencies": {
     "compression": "^1.8.0",

@@ -3,11 +3,11 @@
 ## 1. Configuración Base
 - **Nombre de la página:** `Forja y Veta | Muebles en madera y metal`
 - **Nombre de usuario (`@`):** `@forjayveta`
-- **Categorías:** `Carpintero` · `Diseño de muebles` · `Soldador`
+- **Categorías:** `Carpintero` | `Diseño de muebles` | `Soldador`
 - **Foto de perfil:** `03_web_src/assets/ig-avatar.png` (`1080×1080`)
 - **Portada:** `03_web_src/assets/fb-cover.jpg` (`851×315`)
 - **Imagen Open Graph al compartir la web:** `03_web_src/assets/og-image.jpg` (`1200×630`)
-- **Botón principal de acción (CTA):** `Más información` → URL de la Landing Page *(o `Enviar mensaje de WhatsApp` cuando compres el número nuevo).*
+- **Botón principal de acción (CTA):** `Más información` -> URL de la Landing Page *(o `Enviar mensaje de WhatsApp` cuando compres el número nuevo).*
 - **Ubicación / Área de servicio:** `Salta Capital, Salta, Argentina` (sin dirección pública de taller; marcar "Área de servicio" cubriendo Salta Capital, San Lorenzo, Vaqueros y Cerrillos).
 - **Horario:** Lunes a sábado, `09:00 – 19:00`.
 

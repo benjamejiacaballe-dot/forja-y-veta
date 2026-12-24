@@ -25,6 +25,7 @@
     depthCm: 90,
     heightCm: 75,
     woodType: 'pino_tratado',
+    woodTone: 'a_definir',
     metalFinish: 'negro_mate',
     neighborhood: '',
     notes: '',
@@ -67,6 +68,10 @@
     return (cfg.steelProfiles || []).find((p) => p.id === id) || { id: 'cano_30', label: 'Caño estructural 30×30 mm', factor: 1.0 };
   }
 
+  function getWoodTone(id) {
+    return (cfg.woodTones || []).find((t) => t.id === id) || null;
+  }
+
   function sendAnalytics(event, detail) {
     try {
       fetch('/api/events', {
@@ -79,6 +84,7 @@
       // Silencioso
     }
   }
+  window.forjaSendAnalytics = sendAnalytics;
 
   function showSnackbar(message, actionLabel, onAction) {
     const bar = document.getElementById('snackbar');
@@ -109,9 +115,11 @@
   function computeLocalEstimate() {
     const service = getService(state.serviceId);
     const mode = getMode(state.materialMode);
-    const wood = getWood(state.woodType);
-    const metal = getMetal(state.metalFinish);
+    const wood = state.materialMode === 'solo_metal' ? getWood('sin_madera') : getWood(state.woodType);
+    const metal = state.materialMode === 'solo_madera' ? getMetal('a_definir') : getMetal(state.metalFinish);
     const profile = state.materialMode === 'solo_madera' ? null : getProfile(state.steelProfile);
+    const toneObj = wood.id !== 'sin_madera' && state.materialMode !== 'solo_metal' ? getWoodTone(state.woodTone) : null;
+    const woodLabel = toneObj ? `${wood.label} (${toneObj.label})` : wood.label;
     const chosenAddons = (cfg.addons || []).filter((a) => state.addons.includes(a.id));
     const addonUsd = chosenAddons.reduce((acc, a) => acc + a.usd, 0);
 
@@ -142,7 +150,7 @@
       `Trabajo: ${service.name}`,
       `Combinación: ${mode.label}`,
       `Medidas: ${dimsLabel}`,
-      `Madera: ${wood.label}`,
+      `Madera: ${woodLabel}`,
       `Metal: ${metalLabel}`,
       `Extras: ${addonNames}`,
       `Zona / Barrio: ${state.neighborhood.trim() || 'A confirmar'}, Salta Capital`,
@@ -158,7 +166,8 @@
       steelProfileLabel: profile ? profile.label : null,
       addonsLabels: chosenAddons.map((a) => a.label),
       dimensionsLabel: dimsLabel,
-      woodLabel: wood.label,
+      woodLabel,
+      woodToneLabel: toneObj ? toneObj.label : null,
       metalLabel: metalLabel,
       rangeFormatted: `${formatArs(minArs)} a ${formatArs(maxArs)}`,
       whatsappMessage: lines.join('\n'),
@@ -346,8 +355,10 @@
       state.depthCm = service.defaultDims.depth;
       state.heightCm = service.defaultDims.height || '';
     }
-    if (service.id === 'soldadura' && state.woodType === 'pino_tratado') {
+    if (service.id === 'soldadura') {
+      state.materialMode = 'solo_metal';
       state.woodType = 'sin_madera';
+      state.woodTone = 'a_definir';
       state.metalFinish = 'reparacion_existente';
     }
     syncFormFields();
@@ -388,7 +399,9 @@
     setTxt('sum-service', est.serviceName);
     setTxt('sum-mode', est.materialModeLabel || getMode(state.materialMode).label);
     setTxt('sum-dims', est.dimensionsLabel);
-    setTxt('sum-wood', est.woodLabel);
+    setTxt('sum-wood', est.woodToneLabel && !String(est.woodLabel).includes(est.woodToneLabel)
+      ? `${est.woodLabel} (${est.woodToneLabel})`
+      : est.woodLabel);
     setTxt('sum-metal', est.steelProfileLabel && !String(est.metalLabel).includes(est.steelProfileLabel)
       ? `${est.metalLabel} (${est.steelProfileLabel})`
       : est.metalLabel);
@@ -476,6 +489,7 @@
       depthCm: state.depthCm,
       heightCm: state.heightCm,
       woodType: state.woodType,
+      woodTone: state.woodTone,
       metalFinish: state.metalFinish,
       neighborhood: state.neighborhood,
       notes: state.notes,
@@ -491,6 +505,7 @@
     state.depthCm = 90;
     state.heightCm = 75;
     state.woodType = 'pino_tratado';
+    state.woodTone = 'a_definir';
     state.metalFinish = 'negro_mate';
     state.neighborhood = '';
     state.notes = '';
@@ -544,6 +559,9 @@
           depthCm: state.needsVisit ? null : Number(state.depthCm),
           heightCm: state.needsVisit || state.heightCm === '' ? null : Number(state.heightCm),
           woodType: state.woodType,
+          woodTone: state.woodType === 'sin_madera' || state.materialMode === 'solo_metal' || state.woodTone === 'a_definir'
+            ? null
+            : state.woodTone,
           metalFinish: state.metalFinish,
           neighborhood: state.neighborhood.trim(),
           notes: state.notes.trim(),
@@ -614,6 +632,7 @@
         depthCm: state.depthCm,
         heightCm: state.heightCm,
         woodType: state.woodType,
+        woodTone: state.woodTone,
         metalFinish: state.metalFinish,
         neighborhood: state.neighborhood,
         notes: state.notes,
@@ -641,6 +660,9 @@
         if (parsed.depthCm) state.depthCm = parsed.depthCm;
         if (parsed.heightCm !== undefined) state.heightCm = parsed.heightCm;
         if (cfg.woods.some((w) => w.id === parsed.woodType)) state.woodType = parsed.woodType;
+        if (parsed.woodTone === 'a_definir' || (cfg.woodTones || []).some((t) => t.id === parsed.woodTone)) {
+          state.woodTone = parsed.woodTone;
+        }
         if (cfg.metals.some((m) => m.id === parsed.metalFinish)) state.metalFinish = parsed.metalFinish;
         if (typeof parsed.neighborhood === 'string') state.neighborhood = parsed.neighborhood.slice(0, 80);
         if (typeof parsed.notes === 'string') state.notes = parsed.notes.slice(0, 400);
@@ -650,28 +672,69 @@
     }
   }
 
-  // Conexión directa desde el Armador Interactivo hacia el Cotizador
+  // Conexión directa desde el Armador Interactivo o Ejemplos hacia el Cotizador
   window.forjaApplyBuilderConfig = (preset) => {
     if (!preset) return;
     const service = getService(preset.serviceId);
     state.serviceId = service.id;
-    state.materialMode = preset.materialMode || 'madera_metal';
-    state.steelProfile = preset.steelProfile || 'cano_30';
-    state.addons = Array.isArray(preset.addons) ? [...preset.addons] : [];
-    state.woodType = preset.woodType || state.woodType;
-    state.widthCm = service.defaultDims.width;
-    state.depthCm = service.defaultDims.depth;
-    state.heightCm = service.defaultDims.height || '';
-    if (service.id === 'soldadura') {
-      state.metalFinish = 'reparacion_existente';
+    state.materialMode = (cfg.materialModes || []).some((m) => m.id === preset.materialMode)
+      ? preset.materialMode
+      : 'madera_metal';
+    state.steelProfile = state.materialMode === 'solo_madera'
+      ? 'cano_30'
+      : ((cfg.steelProfiles || []).some((p) => p.id === preset.steelProfile) ? preset.steelProfile : 'cano_30');
+    state.addons = Array.isArray(preset.addons)
+      ? preset.addons.filter((id) => (cfg.addons || []).some((a) => a.id === id))
+      : [];
+
+    if (state.materialMode === 'solo_metal') {
+      state.woodType = 'sin_madera';
+      state.woodTone = 'a_definir';
+    } else {
+      state.woodType = cfg.woods.some((w) => w.id === preset.woodType) ? preset.woodType : state.woodType;
+      state.woodTone = (cfg.woodTones || []).some((t) => t.id === preset.woodTone)
+        ? preset.woodTone
+        : 'a_definir';
     }
+
+    if (state.materialMode === 'solo_madera') {
+      state.metalFinish = 'a_definir';
+    } else if (cfg.metals.some((m) => m.id === preset.metalFinish)) {
+      state.metalFinish = preset.metalFinish;
+    } else if (service.id === 'soldadura') {
+      state.metalFinish = 'reparacion_existente';
+    } else {
+      state.metalFinish = 'negro_mate';
+    }
+
+    const wVal = Number(preset.widthCm);
+    const dVal = Number(preset.depthCm);
+    if (Number.isFinite(wVal) && wVal >= 20 && wVal <= 1200) {
+      state.widthCm = Math.round(wVal);
+      state.needsVisit = false;
+    } else {
+      state.widthCm = service.defaultDims.width;
+    }
+    if (Number.isFinite(dVal) && dVal >= 20 && dVal <= 1200) {
+      state.depthCm = Math.round(dVal);
+    } else {
+      state.depthCm = service.defaultDims.depth;
+    }
+    if (preset.heightCm === null || preset.heightCm === '') {
+      state.heightCm = '';
+    } else if (Number.isFinite(Number(preset.heightCm)) && Number(preset.heightCm) >= 20 && Number(preset.heightCm) <= 600) {
+      state.heightCm = Math.round(Number(preset.heightCm));
+    } else {
+      state.heightCm = service.defaultDims.height || '';
+    }
+
     state.serverEstimate = null;
     syncFormFields();
     renderQuotePickers();
     updateSummary();
     goToStep(2);
     saveDraft();
-    showSnackbar('Configuración del armador cargada en el cotizador.');
+    showSnackbar('Configuración cargada en el cotizador.');
   };
 
   function initBottomSheet() {
@@ -825,7 +888,13 @@
     bindInput('width-cm', 'widthCm');
     bindInput('depth-cm', 'depthCm');
     bindInput('height-cm', 'heightCm');
-    bindInput('wood-type', 'woodType');
+    document.getElementById('wood-type')?.addEventListener('input', (e) => {
+      state.woodType = e.target.value;
+      if (state.woodType === 'sin_madera') state.woodTone = 'a_definir';
+      state.serverEstimate = null;
+      updateSummary();
+      saveDraft();
+    });
     bindInput('metal-finish', 'metalFinish');
     bindInput('neighborhood', 'neighborhood');
     bindInput('notes', 'notes');
@@ -871,6 +940,7 @@
       renderQuotePickers();
       updateSummary();
       if (typeof window.forjaRefreshBuilder === 'function') window.forjaRefreshBuilder();
+      if (typeof window.forjaRefreshExamples === 'function') window.forjaRefreshExamples();
     } catch (_err) {
       // Mantiene valores locales de siteConfig.js
     }
