@@ -305,21 +305,22 @@
   }
 
   function addDimV(parent, x, y1, y2, label) {
+    const dimX = Math.min(x, 456);
     const g = svgEl('g', { stroke: '#929DA7', 'stroke-width': 1 });
-    g.appendChild(svgEl('line', { x1: x - 12, y1, x2: x + 6, y2: y1, 'stroke-opacity': 0.55 }));
-    g.appendChild(svgEl('line', { x1: x - 12, y1: y2, x2: x + 6, y2: y2, 'stroke-opacity': 0.55 }));
-    g.appendChild(svgEl('line', { x1: x, y1, x2: x, y2 }));
-    g.appendChild(svgEl('line', { x1: x - 4, y1: y1 + 4, x2: x + 4, y2: y1 - 4, stroke: '#FF7A68' }));
-    g.appendChild(svgEl('line', { x1: x - 4, y1: y2 + 4, x2: x + 4, y2: y2 - 4, stroke: '#FF7A68' }));
+    g.appendChild(svgEl('line', { x1: dimX - 12, y1, x2: dimX + 6, y2: y1, 'stroke-opacity': 0.55 }));
+    g.appendChild(svgEl('line', { x1: dimX - 12, y1: y2, x2: dimX + 6, y2: y2, 'stroke-opacity': 0.55 }));
+    g.appendChild(svgEl('line', { x1: dimX, y1, x2: dimX, y2 }));
+    g.appendChild(svgEl('line', { x1: dimX - 4, y1: y1 + 4, x2: dimX + 4, y2: y1 - 4, stroke: '#FF7A68' }));
+    g.appendChild(svgEl('line', { x1: dimX - 4, y1: y2 + 4, x2: dimX + 4, y2: y2 - 4, stroke: '#FF7A68' }));
     parent.appendChild(g);
 
     const midY = (y1 + y2) / 2;
     const tx = svgEl('text', {
-      x: x + 10,
+      x: dimX + 8,
       y: midY + 4,
       fill: '#B8C1C9',
       'font-family': 'IBM Plex Mono, monospace',
-      'font-size': 10.5,
+      'font-size': 10,
       'font-weight': 600,
     });
     tx.textContent = label;
@@ -406,7 +407,7 @@
     svg.appendChild(svgEl('rect', { x: 0, y: 0, width: 560, height: 360, fill: 'url(#fyv-grid-m)' }));
 
     // Marcas finas de borde técnico
-    const frameG = svgEl('g', { stroke: 'rgba(146,157,167,0.28)', 'stroke-width': 1, fill: 'none' });
+    const frameG = svgEl('g', { stroke: 'rgba(146,157,167,0.22)', 'stroke-width': 1, fill: 'none' });
     frameG.appendChild(svgEl('rect', { x: 14, y: 14, width: 532, height: 332, rx: 3 }));
     svg.appendChild(frameG);
 
@@ -493,7 +494,7 @@
     if (m.service.id === 'mesas') {
       const drawW = clamp(Math.round(state.widthCm * 1.3), 180, 350);
       const drawH = clamp(Math.round(state.heightCm * 2.15), 92, 168);
-      const x0 = Math.round(264 - drawW / 2);
+      const x0 = Math.round(256 - drawW / 2);
       const topY = groundY - drawH;
       const footLift = hasRegatones ? 5 : 0;
       const legY = topY + slabH;
@@ -547,7 +548,7 @@
       // Bandeja / cajón bajo tapa
       if (hasBandeja) {
         const bw = Math.round(Math.min(130, drawW * 0.38));
-        const bx = Math.round(264 - bw / 2);
+        const bx = Math.round(256 - bw / 2);
         drawLayer.appendChild(svgEl('rect', {
           x: bx,
           y: legY + 12,
@@ -1301,7 +1302,7 @@
         }));
       }
 
-      // Símbolo técnico de soldadura MIG / eléctrica
+      // Símbolo técnico de soldadura por arco eléctrico (electrodo revestido)
       drawLayer.appendChild(svgEl('polyline', {
         points: `${baseX + thick + 26},${baseY - thick - 26} 348,128 430,128`,
         fill: 'none',
@@ -1322,7 +1323,7 @@
         'font-size': 10,
         'font-weight': 600,
       });
-      weldLbl.textContent = 'MIG / ELEC';
+      weldLbl.textContent = 'ARCO ELÉC.';
       drawLayer.appendChild(weldLbl);
 
       const noteLbl = svgEl('text', {
@@ -1356,6 +1357,42 @@
     svg.appendChild(footCaption);
 
     return svg;
+  }
+
+  function buildBlueprintLegend(m) {
+    const legend = el('div', 'bld-legend');
+    legend.setAttribute('aria-label', 'Referencias del plano');
+
+    const addItem = (swatchBg, swatchBorder, labelText, isCoral) => {
+      const item = el('span', 'bld-legend-item');
+      const sw = el('span', `bld-legend-swatch${isCoral ? ' is-coral' : ''}`);
+      sw.style.backgroundColor = swatchBg;
+      sw.style.borderColor = swatchBorder;
+      item.appendChild(sw);
+      item.appendChild(el('span', 'bld-legend-label', labelText));
+      legend.appendChild(item);
+    };
+
+    if (m.includesWood) {
+      const wHex = m.woodTone ? m.woodTone.hex : '#C79B68';
+      const wBorder = m.woodTone ? m.woodTone.stroke : '#8E6840';
+      addItem(wHex, wBorder, m.woodTone ? `Madera: ${m.woodTone.label}` : 'Madera', false);
+    }
+
+    if (m.includesMetal) {
+      const mHex = m.metal.swatchHex || '#1E2228';
+      const mBorder = m.metal.id === 'negro_mate' ? '#707B88' : (m.metal.id === 'oxido_sellado' ? '#C78262' : '#8E99A6');
+      addItem(mHex, mBorder, `Metal: ${m.metal.label}`, false);
+    }
+
+    addItem(
+      '#FF4832',
+      '#FF7A68',
+      m.service.id === 'soldadura' ? 'Refuerzo y soldadura' : 'Extras y cotas',
+      true
+    );
+
+    return legend;
   }
 
   function renderControls() {
@@ -1691,6 +1728,7 @@
         stage.appendChild(img);
       } else {
         stage.appendChild(buildBlueprintSvg(m));
+        stage.appendChild(buildBlueprintLegend(m));
       }
     }
 

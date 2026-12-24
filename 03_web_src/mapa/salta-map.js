@@ -12,7 +12,7 @@
   const zones = Array.isArray(cfg.coverageZones) ? cfg.coverageZones : [];
 
   function renderFallback() {
-    container.innerHTML = '';
+    container.replaceChildren();
     const box = document.createElement('div');
     box.className = 'map-fallback';
 

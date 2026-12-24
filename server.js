@@ -486,23 +486,26 @@ app.get('/sitemap.xml', (req, res) => {
 
 // 10. Páginas legales limpias (Video 6, ítems 1, 2 y 5)
 app.get('/privacidad', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(WEB_DIR, 'legal', 'privacidad.html'));
 });
 
 app.get('/terminos', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(WEB_DIR, 'legal', 'terminos.html'));
 });
 
 app.get('/cookies', (_req, res) => {
+  res.setHeader('Cache-Control', 'no-cache');
   res.sendFile(path.join(WEB_DIR, 'legal', 'cookies.html'));
 });
 
 // 11. Archivos estáticos de la web con caché apropiado
 app.use(express.static(WEB_DIR, {
   extensions: ['html'],
-  maxAge: IS_PROD ? '7d' : 0,
+  maxAge: 0,
   setHeaders(res, filePath) {
-    if (filePath.endsWith('.html')) {
+    if (/\.(html|css|js)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'no-cache');
     } else if (/\.(webp|jpg|jpeg|png|svg|woff2)$/i.test(filePath)) {
       res.setHeader('Cache-Control', 'public, max-age=604800, immutable');
@@ -517,6 +520,7 @@ app.use((req, res) => {
   }
   const notFoundPath = path.join(WEB_DIR, '404.html');
   if (fs.existsSync(notFoundPath)) {
+    res.setHeader('Cache-Control', 'no-cache');
     return res.status(404).sendFile(notFoundPath);
   }
   return res.status(404).type('text/plain').send('Página no encontrada.');

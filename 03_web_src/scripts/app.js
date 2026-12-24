@@ -213,7 +213,7 @@
       ? cfg.services
       : cfg.services.filter((s) => s.category === state.filter);
 
-    grid.innerHTML = '';
+    grid.replaceChildren();
 
     list.forEach((service, idx) => {
       const article = document.createElement('article');
@@ -300,7 +300,7 @@
   function renderQuotePickers() {
     const picker = document.getElementById('service-picker');
     if (picker) {
-      picker.innerHTML = '';
+      picker.replaceChildren();
       cfg.services.forEach((service) => {
         const btn = document.createElement('button');
         btn.type = 'button';
