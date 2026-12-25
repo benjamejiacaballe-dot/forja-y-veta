@@ -37,17 +37,6 @@
   function sendAnalytics(event, detail) {
     if (typeof window.forjaSendAnalytics === 'function') {
       window.forjaSendAnalytics(event, detail);
-      return;
-    }
-    try {
-      fetch('/api/events', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event, detail: String(detail || '') }),
-        keepalive: true,
-      }).catch(() => {});
-    } catch (_err) {
-      // Silencioso
     }
   }
 
@@ -134,13 +123,18 @@
       const card = el('article', 'ex-card');
 
       const media = el('div', 'ex-media');
-      const img = document.createElement('img');
-      img.src = example.image;
-      img.alt = example.alt;
-      img.loading = 'eager';
-      img.width = 960;
-      img.height = 720;
-      media.appendChild(img);
+      if (typeof window.forjaCreateAvifPicture === 'function') {
+        media.appendChild(window.forjaCreateAvifPicture(example.image, example.alt, '', 960, 720, false));
+      } else {
+        const img = document.createElement('img');
+        img.src = example.image;
+        img.alt = example.alt;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.width = 960;
+        img.height = 720;
+        media.appendChild(img);
+      }
 
       const body = el('div', 'ex-body');
       const head = el('div', 'ex-head');

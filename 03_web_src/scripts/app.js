@@ -35,7 +35,137 @@
   };
 
   const DRAFT_STORAGE_KEY = 'forjayveta_quote_draft_v1';
-  const COOKIE_STORAGE_KEY = 'forjayveta_cookie_choice_v1';
+  const CONSENT_STORAGE_KEY = 'forjayveta_consent_v2';
+  const UTM_STORAGE_KEY = 'fv_utm_v1';
+  const ASSET_VERSION = '20261225a';
+  const consentState = {
+    decided: false,
+    analytics: false,
+    gpc: false,
+    ts: 0,
+  };
+
+  function withAssetVersion(rawUrl) {
+    const str = String(rawUrl || '').trim();
+    if (!str) return '';
+    if (/[?&]v=/.test(str)) {
+      return str.replace(/([?&]v=)[^&]*/, `$1${ASSET_VERSION}`);
+    }
+    return `${str}${str.includes('?') ? '&' : '?'}v=${ASSET_VERSION}`;
+  }
+
+  function createAvifPicture(webpUrl, alt, className, width, height, eager) {
+    const picture = document.createElement('picture');
+    const resolvedWebp = withAssetVersion(webpUrl);
+    const resolvedAvif = resolvedWebp.replace(/\.webp(?=[?#]|$)/i, '.avif');
+
+    if (resolvedAvif !== resolvedWebp) {
+      const sourceAvif = document.createElement('source');
+      sourceAvif.type = 'image/avif';
+      sourceAvif.srcset = resolvedAvif;
+      picture.appendChild(sourceAvif);
+    }
+
+    const img = document.createElement('img');
+    img.src = resolvedWebp;
+    img.alt = String(alt || '');
+    if (className) img.className = className;
+    if (width) img.width = Number(width);
+    if (height) img.height = Number(height);
+    img.loading = eager ? 'eager' : 'lazy';
+    img.decoding = eager ? 'sync' : 'async';
+    picture.appendChild(img);
+    return picture;
+  }
+  window.forjaCreateAvifPicture = createAvifPicture;
+
+  function sanitizeUtmPart(value) {
+    if (typeof value !== 'string') return '';
+    return value.replace(/[^a-zA-Z0-9._\-/: ]/g, '').trim().slice(0, 32);
+  }
+
+  function captureUtmParams() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+      const collected = {};
+      let found = false;
+      for (const k of keys) {
+        const val = sanitizeUtmPart(params.get(k) || '');
+        if (val) {
+          collected[k] = val;
+          found = true;
+        }
+      }
+      if (found) {
+        sessionStorage.setItem(UTM_STORAGE_KEY, JSON.stringify(collected));
+      }
+    } catch (_err) {
+      // Sin sessionStorage disponible
+    }
+  }
+
+  function getUtmTag() {
+    try {
+      const raw = sessionStorage.getItem(UTM_STORAGE_KEY);
+      if (!raw) return '';
+      const obj = JSON.parse(raw);
+      if (!obj || typeof obj !== 'object') return '';
+      const parts = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']
+        .map((k) => sanitizeUtmPart(String(obj[k] || '')))
+        .filter(Boolean);
+      return parts.join('|').slice(0, 80);
+    } catch (_err) {
+      return '';
+    }
+  }
+
+  function loadConsentState() {
+    const gpcActive = navigator.globalPrivacyControl === true;
+    if (gpcActive) {
+      consentState.decided = true;
+      consentState.analytics = false;
+      consentState.gpc = true;
+      consentState.ts = Date.now();
+      try {
+        localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify({
+          analytics: false,
+          gpc: true,
+          ts: consentState.ts,
+        }));
+      } catch (_err) {}
+      return;
+    }
+
+    try {
+      const raw = localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && typeof parsed.analytics === 'boolean') {
+        consentState.decided = true;
+        consentState.analytics = parsed.analytics;
+        consentState.gpc = Boolean(parsed.gpc);
+        consentState.ts = Number(parsed.ts) || Date.now();
+      }
+    } catch (_err) {
+      // Sin almacenamiento disponible
+    }
+  }
+
+  function saveConsentState(analyticsAllowed) {
+    const gpcActive = navigator.globalPrivacyControl === true;
+    consentState.decided = true;
+    consentState.analytics = gpcActive ? false : Boolean(analyticsAllowed);
+    consentState.gpc = gpcActive;
+    consentState.ts = Date.now();
+    try {
+      localStorage.setItem(CONSENT_STORAGE_KEY, JSON.stringify({
+        analytics: consentState.analytics,
+        gpc: consentState.gpc,
+        ts: consentState.ts,
+      }));
+    } catch (_err) {}
+  }
 
   const roundToThousand = (v) => Math.round(v / 1000) * 1000;
   const formatArs = (v) => new Intl.NumberFormat('es-AR', {
@@ -73,6 +203,8 @@
   }
 
   function sendAnalytics(event, detail) {
+    if (navigator.globalPrivacyControl === true) return;
+    if (consentState.analytics !== true) return;
     try {
       fetch('/api/events', {
         method: 'POST',
@@ -159,6 +291,10 @@
     if (state.notes.trim()) {
       lines.push(`Detalle: ${state.notes.trim()}`);
     }
+    const utmTag = getUtmTag();
+    if (utmTag) {
+      lines.push(`[origen: ${utmTag}]`);
+    }
 
     return {
       serviceName: service.name,
@@ -226,13 +362,7 @@
 
       const media = document.createElement('div');
       media.className = 'work-media';
-      const img = document.createElement('img');
-      img.src = service.image;
-      img.alt = service.alt;
-      img.loading = 'eager';
-      img.width = 1000;
-      img.height = 750;
-      media.appendChild(img);
+      media.appendChild(createAvifPicture(service.image, service.alt, '', 1000, 750, idx < 2));
 
       const body = document.createElement('div');
       body.className = 'work-body';
@@ -271,7 +401,7 @@
       const rangeHint = document.createElement('span');
       rangeHint.className = 'mono';
       rangeHint.style.fontSize = '0.78rem';
-      rangeHint.style.color = '#929DA7';
+      rangeHint.style.color = 'var(--text-muted)';
       rangeHint.textContent = `Hasta ${formatArs(service.baseUsdMax * cfg.dolarBlueArs)}`;
 
       actions.appendChild(cta);
@@ -546,27 +676,33 @@
     }
 
     try {
+      const utmTag = getUtmTag();
+      const payload = {
+        serviceId: state.serviceId,
+        materialMode: state.materialMode,
+        steelProfile: state.steelProfile,
+        addons: state.addons,
+        needsVisit: state.needsVisit,
+        widthCm: state.needsVisit ? null : Number(state.widthCm),
+        depthCm: state.needsVisit ? null : Number(state.depthCm),
+        heightCm: state.needsVisit || state.heightCm === '' ? null : Number(state.heightCm),
+        woodType: state.woodType,
+        woodTone: state.woodType === 'sin_madera' || state.materialMode === 'solo_metal' || state.woodTone === 'a_definir'
+          ? null
+          : state.woodTone,
+        metalFinish: state.metalFinish,
+        neighborhood: state.neighborhood.trim(),
+        notes: state.notes.trim(),
+        company_website: honeypot,
+      };
+      if (utmTag) {
+        payload.utmTag = utmTag;
+      }
+
       const response = await fetch('/api/quote-estimate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          serviceId: state.serviceId,
-          materialMode: state.materialMode,
-          steelProfile: state.steelProfile,
-          addons: state.addons,
-          needsVisit: state.needsVisit,
-          widthCm: state.needsVisit ? null : Number(state.widthCm),
-          depthCm: state.needsVisit ? null : Number(state.depthCm),
-          heightCm: state.needsVisit || state.heightCm === '' ? null : Number(state.heightCm),
-          woodType: state.woodType,
-          woodTone: state.woodType === 'sin_madera' || state.materialMode === 'solo_metal' || state.woodTone === 'a_definir'
-            ? null
-            : state.woodTone,
-          metalFinish: state.metalFinish,
-          neighborhood: state.neighborhood.trim(),
-          notes: state.notes.trim(),
-          company_website: honeypot,
-        }),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
@@ -621,7 +757,7 @@
 
   function saveDraft() {
     try {
-      if (localStorage.getItem(COOKIE_STORAGE_KEY) !== 'accepted') return;
+      if (consentState.analytics !== true) return;
       localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify({
         serviceId: state.serviceId,
         materialMode: state.materialMode,
@@ -644,7 +780,7 @@
 
   function restoreDraft() {
     try {
-      if (localStorage.getItem(COOKIE_STORAGE_KEY) !== 'accepted') return;
+      if (consentState.analytics !== true) return;
       const raw = localStorage.getItem(DRAFT_STORAGE_KEY);
       if (!raw) return;
       const parsed = JSON.parse(raw);
@@ -747,24 +883,39 @@
     const closeBtn = document.getElementById('close-info-sheet');
     const mapLink = document.getElementById('sheet-go-map');
     const quoteLink = document.getElementById('sheet-go-quote');
+    let lastTrigger = null;
 
-    function openSheet() {
+    function getFocusableElements() {
+      if (!sheet) return [];
+      return Array.from(
+        sheet.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      ).filter((el) => el.offsetParent !== null);
+    }
+
+    function openSheet(triggerEl) {
       if (!sheet || !backdrop) return;
+      lastTrigger = triggerEl || document.activeElement;
       sheet.classList.add('is-open');
       backdrop.classList.add('is-open');
       sheet.setAttribute('aria-hidden', 'false');
       document.getElementById('open-menu-sheet')?.setAttribute('aria-expanded', 'true');
+      const focusables = getFocusableElements();
+      (closeBtn || focusables[0])?.focus();
     }
 
     function closeSheet() {
-      if (!sheet || !backdrop) return;
+      if (!sheet || !backdrop || !sheet.classList.contains('is-open')) return;
       sheet.classList.remove('is-open');
       backdrop.classList.remove('is-open');
       sheet.setAttribute('aria-hidden', 'true');
       document.getElementById('open-menu-sheet')?.setAttribute('aria-expanded', 'false');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
     }
 
-    openers.forEach((btn) => btn.addEventListener('click', openSheet));
+    openers.forEach((btn) => btn.addEventListener('click', () => openSheet(btn)));
     closeBtn?.addEventListener('click', closeSheet);
     backdrop?.addEventListener('click', closeSheet);
     mapLink?.addEventListener('click', closeSheet);
@@ -779,44 +930,55 @@
     });
 
     window.addEventListener('keydown', (ev) => {
-      if (ev.key === 'Escape') closeSheet();
+      if (!sheet || !sheet.classList.contains('is-open')) return;
+      if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeSheet();
+        return;
+      }
+      if (ev.key === 'Tab') {
+        const focusables = getFocusableElements();
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (ev.shiftKey && document.activeElement === first) {
+          ev.preventDefault();
+          last.focus();
+        } else if (!ev.shiftKey && document.activeElement === last) {
+          ev.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
   function initCookieBanner() {
     const banner = document.getElementById('cookie-banner');
     const accept = document.getElementById('cookie-accept');
-    const essential = document.getElementById('cookie-essential');
+    const reject = document.getElementById('cookie-reject');
     if (!banner) return;
 
-    try {
-      const saved = localStorage.getItem(COOKIE_STORAGE_KEY);
-      if (!saved) {
-        banner.classList.add('is-visible');
-        document.body.classList.add('has-cookie-banner');
-      }
-    } catch (_err) {
+    if (!consentState.decided) {
       banner.classList.add('is-visible');
       document.body.classList.add('has-cookie-banner');
     }
 
     accept?.addEventListener('click', () => {
-      try {
-        localStorage.setItem(COOKIE_STORAGE_KEY, 'accepted');
-        saveDraft();
-      } catch (_err) {}
+      saveConsentState(true);
+      saveDraft();
       banner.classList.remove('is-visible');
       document.body.classList.remove('has-cookie-banner');
       showSnackbar('Preferencias guardadas.');
     });
 
-    essential?.addEventListener('click', () => {
+    reject?.addEventListener('click', () => {
+      saveConsentState(false);
       try {
-        localStorage.setItem(COOKIE_STORAGE_KEY, 'essential');
         localStorage.removeItem(DRAFT_STORAGE_KEY);
       } catch (_err) {}
       banner.classList.remove('is-visible');
       document.body.classList.remove('has-cookie-banner');
+      showSnackbar('Solo almacenamiento esencial activo.');
     });
   }
 
@@ -910,8 +1072,12 @@
 
     document.querySelectorAll('.mobile-tabbar a[data-tab]').forEach((link) => {
       link.addEventListener('click', () => {
-        document.querySelectorAll('.mobile-tabbar a[data-tab]').forEach((a) => a.classList.remove('is-active'));
+        document.querySelectorAll('.mobile-tabbar a[data-tab]').forEach((a) => {
+          a.classList.remove('is-active');
+          a.removeAttribute('aria-current');
+        });
         link.classList.add('is-active');
+        link.setAttribute('aria-current', 'page');
       });
     });
   }
@@ -947,6 +1113,8 @@
   }
 
   // Inicialización ordenada
+  captureUtmParams();
+  loadConsentState();
   restoreDraft();
   hydrateBrandData();
   renderCatalog();

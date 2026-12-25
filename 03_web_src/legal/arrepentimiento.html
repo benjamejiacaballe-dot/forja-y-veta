@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Botón de Arrepentimiento | Forja y Veta</title>
+  <meta name="description" content="Solicitá la revocación de tu compra o seña en Forja y Veta sin registro previo conforme a la Ley 24.240 Art. 34, Res. 424/2020 y Disp. 3/2026.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/styles/main.css?v=20261225a">
+</head>
+<body class="legal-page">
+  <header class="legal-header">
+    <a href="/" class="brand-mark">
+      <img src="/assets/logo.svg" alt="Forja y Veta" width="32" height="32">
+      <span>Forja y Veta</span>
+    </a>
+    <a href="/" class="btn btn-ghost" style="min-height: 44px; padding: 0.45rem 1rem; font-size: 0.88rem;">Volver al inicio</a>
+  </header>
+
+  <main class="legal-main">
+    <h1>Botón de Arrepentimiento</h1>
+    <p class="legal-updated">Ley 24.240 Art. 34 · Res. 424/2020 · Disp. 3/2026 · Art. 1116 CCyC</p>
+
+    <p>Podés iniciar la revocación de una contratación o seña <strong>sin crear una cuenta ni iniciar sesión</strong>. Tenés un plazo de <strong>10 días corridos</strong> desde la celebración del acuerdo o la entrega, y te emitimos un código de trámite en el acto con confirmación por el canal habitual dentro de las <strong>24 horas</strong>.</p>
+
+    <div class="legal-notice">
+      <p><strong>Aclaración transparente sobre trabajos a medida (Art. 1116 CCyC):</strong> los muebles y estructuras fabricados a medida según tus especificaciones quedan legalmente exceptuados del derecho de revocación una vez iniciado el corte de materiales o la fabricación. Si abonaste una seña y el trabajo todavía no comenzó, podés revocarla sin penalidad por este mismo medio.</p>
+    </div>
+
+    <div class="legal-card">
+      <form id="arrepentimiento-form" novalidate>
+        <!-- Campo antispam honeypot oculto -->
+        <div class="sr-only" aria-hidden="true">
+          <label for="arr_company_website">No completar este campo</label>
+          <input type="text" id="arr_company_website" name="company_website" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="arr-name">Nombre y apellido *</label>
+          <input type="text" id="arr-name" name="fullName" maxlength="90" autocomplete="name" required placeholder="Ej. Martín Gómez">
+        </div>
+
+        <div class="field">
+          <label for="arr-contact">Teléfono, WhatsApp o correo donde contrataste *</label>
+          <input type="text" id="arr-contact" name="contact" maxlength="120" autocomplete="tel" required placeholder="Ej. +54 9 387 500-0000 o tu@correo.com">
+        </div>
+
+        <div class="field">
+          <label for="arr-order">Referencia de presupuesto, seña o trabajo *</label>
+          <input type="text" id="arr-order" name="orderRef" maxlength="80" required placeholder="Ej. Mesa comedor 220x100 o transferencia del 20/12">
+        </div>
+
+        <div class="field">
+          <label for="arr-date">Fecha del acuerdo o seña (opcional)</label>
+          <input type="date" id="arr-date" name="serviceDate" maxlength="30">
+        </div>
+
+        <div class="field">
+          <label for="arr-reason">Motivo o aclaración (opcional)</label>
+          <textarea id="arr-reason" name="reason" maxlength="300" placeholder="No es obligatorio explicar el motivo; si querés dejarnos un detalle, escribilo acá."></textarea>
+        </div>
+
+        <p style="font-size: 0.86rem; color: var(--text-muted); margin-top: 0;">Conforme a la Disposición 3/2026 podremos aplicar medidas razonables de verificación de identidad por medios habituales antes de procesar la revocación, sin alterar el plazo legal ni la gratuidad del trámite.</p>
+
+        <button type="submit" class="btn btn-primary" id="arr-submit" style="width: 100%; margin-top: 0.5rem;">Enviar solicitud de arrepentimiento</button>
+        <div class="legal-status" id="arr-status" role="status" aria-live="polite" hidden></div>
+      </form>
+
+      <div id="arr-result" tabindex="-1" hidden></div>
+      <button type="button" class="btn btn-ghost" id="arr-new" style="margin-top: 1.25rem;" hidden>Enviar otra consulta</button>
+    </div>
+
+    <h2>Tus datos en este trámite</h2>
+    <p>La información se utiliza únicamente para gestionar esta solicitud conforme a nuestra <a href="/privacidad" style="color: var(--accent-text); text-decoration: underline;">Política de privacidad (Ley 25.326)</a>. El servidor no registra tus datos personales en los logs técnicos.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom" style="padding-top: 0;">
+      <span>Forja y Veta. Salta Capital, Argentina.</span>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="/privacidad" style="text-decoration: underline;">Política de privacidad</a>
+        <a href="/terminos" style="text-decoration: underline;">Términos y condiciones</a>
+        <a href="/cookies" style="text-decoration: underline;">Aviso de cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/scripts/arrepentimiento.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
+</body>
+</html>

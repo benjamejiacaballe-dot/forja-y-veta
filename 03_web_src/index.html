@@ -15,31 +15,118 @@
   <meta property="og:title" content="Forja y Veta | Muebles y estructuras en madera y metal">
   <meta property="og:description" content="Trabajos a medida en Salta Capital sin local ni talles estándar: muebles, pérgolas, entrepisos livianos y soldadura a domicilio con precios en pesos.">
   <meta property="og:url" content="https://forjayveta.cloud.run/">
-  <meta property="og:image" content="https://forjayveta.cloud.run/assets/og-image.jpg">
+  <meta property="og:image" content="https://forjayveta.cloud.run/assets/og-image.jpg?v=20261225a">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Forja y Veta — muebles a medida en madera maciza y acero estructural en Salta Capital">
   <meta name="twitter:card" content="summary_large_image">
 
-  <!-- Tipografía industrial (Archivo Black + Archivo + IBM Plex Mono) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <!-- Precarga LCP del hero (AVIF) -->
+  <link rel="preload" as="image" type="image/avif" href="/assets/hero-mesa.avif?v=20261225a" fetchpriority="high">
 
-  <!-- MapLibre GL JS (sin clave API, estilo personalizado OpenFreeMap) -->
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" crossorigin="anonymous">
+  <link rel="stylesheet" href="/styles/main.css?v=20261225a">
 
-  <link rel="stylesheet" href="/styles/main.css?v=20261224a">
-
-  <script type="application/ld+json">
+  <script type="application/ld+json" nonce="__CSP_NONCE__">
   {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
-    "name": "Forja y Veta",
-    "description": "Carpintería en madera y metal a medida, estructuras grandes en el hogar y arreglos de soldadura a domicilio en Salta Capital. No realizamos puertas ni portones.",
-    "areaServed": {
-      "@type": "City",
-      "name": "Salta Capital, Argentina"
-    },
-    "openingHours": "Mo-Sa 09:00-19:00",
-    "priceRange": "$$"
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://forjayveta.cloud.run/#organization",
+        "name": "Forja y Veta",
+        "url": "https://forjayveta.cloud.run/",
+        "logo": "https://forjayveta.cloud.run/assets/logo.svg",
+        "sameAs": [
+          "https://www.instagram.com/forjayveta/"
+        ]
+      },
+      {
+        "@type": "HomeAndConstructionBusiness",
+        "@id": "https://forjayveta.cloud.run/#business",
+        "name": "Forja y Veta",
+        "url": "https://forjayveta.cloud.run/",
+        "image": "https://forjayveta.cloud.run/assets/og-image.jpg?v=20261225a",
+        "description": "Carpintería en madera y metal a medida, estructuras grandes en el hogar y arreglos de soldadura por arco eléctrico (electrodo revestido) a domicilio en Salta Capital. No realizamos puertas ni portones.",
+        "areaServed": [
+          { "@type": "City", "name": "Salta Capital" },
+          { "@type": "City", "name": "San Lorenzo, Salta" },
+          { "@type": "City", "name": "Vaqueros, Salta" },
+          { "@type": "City", "name": "Cerrillos, Salta" }
+        ],
+        "openingHours": "Mo-Sa 09:00-19:00",
+        "priceRange": "$$",
+        "parentOrganization": { "@id": "https://forjayveta.cloud.run/#organization" },
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name": "Trabajos a medida en madera y metal",
+          "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mesas de comedor y ratonas a medida" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Escritorios y estaciones de trabajo a medida" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estanterías, bibliotecas y racks" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Barras desayunadoras e islas" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobiliario a propuesta y locales" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Estructuras grandes en la casa (pérgolas, galerías, entrepisos livianos, escaleras)" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Arreglos de soldadura por arco eléctrico a domicilio (sin puertas ni portones)" } }
+          ]
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Inicio",
+            "item": "https://forjayveta.cloud.run/"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "¿Tienen taller o showroom para ir a ver muebles?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No contamos con taller ni local al público. Fabricamos las piezas de mobiliario en talleres alquilados bajo pedido, y construimos estructuras grandes o arreglos de soldadura por arco eléctrico directamente en tu domicilio en Salta Capital y alrededores."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Hacen puertas o portones?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Excluimos puertas y portones de nuestra oferta para concentrarnos en mesas, escritorios, estanterías, barras e islas, mobiliario a propuesta, estructuras grandes en casa y soldadura de reparación o refuerzo con electrodo revestido."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Cómo se actualizan los precios de referencia en pesos?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Todos los rangos publicados se calculan automáticamente en pesos argentinos a partir de la referencia del dólar blue vigente para el emprendimiento y se redondean al millar. Al revisar tus medidas confirmamos el presupuesto final cerrado por escrito."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Necesito tener las medidas exactas para consultar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No hace falta. En el cotizador podés cargar dimensiones aproximadas para ver el rango orientativo o marcar la opción de visita técnica para medir directamente en tu domicilio en Salta Capital antes de cerrar el presupuesto."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "¿Qué necesito para hacer un arreglo de soldadura a domicilio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Una toma de corriente cercana, acceso despejado al mueble o estructura a reforzar y una foto previa para llevar el electrodo revestido y los materiales exactos que correspondan al espesor del acero."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -66,14 +153,19 @@
         <span>Veta</span>
       </h1>
       <div class="hero-product-wrap" id="hero-parallax">
-        <img
-          src="/assets/hero-mesa.webp"
-          alt="Mesa de comedor artesanal en madera maciza y estructura de acero negro mate soldado"
-          class="hero-product-img"
-          width="1344"
-          height="756"
-          fetchpriority="high"
-        >
+        <picture>
+          <source type="image/avif" srcset="/assets/hero-mesa.avif?v=20261225a">
+          <img
+            src="/assets/hero-mesa.webp?v=20261225a"
+            alt="Mesa de comedor artesanal en madera maciza y estructura de acero negro mate soldado"
+            class="hero-product-img"
+            width="1344"
+            height="756"
+            loading="eager"
+            decoding="sync"
+            fetchpriority="high"
+          >
+        </picture>
       </div>
     </div>
 
@@ -87,10 +179,13 @@
         <p class="hero-tagline">Muebles, estructuras y soldadura en madera y metal.</p>
         <p class="hero-sub">Salta Capital, Argentina. Sin taller al público: a medida en tu casa.</p>
       </div>
-      <button type="button" class="hero-rate-btn" id="open-rate-sheet" aria-label="Ver detalle del tipo de cambio de referencia">
-        <span class="hero-rate-value" id="hero-blue-value">Dólar blue $1.705</span>
-        <span class="hero-rate-label" id="hero-blue-date">Ref. ARS al 23/12/2026</span>
-      </button>
+      <div class="hero-corner-right">
+        <button type="button" class="hero-rate-btn" id="open-rate-sheet" aria-label="Ver detalle del tipo de cambio de referencia">
+          <span class="hero-rate-value" id="hero-blue-value">Dólar blue $1.705</span>
+          <span class="hero-rate-label" id="hero-blue-date">Ref. ARS al 23/12/2026</span>
+        </button>
+        <a href="/arrepentimiento" class="hero-retract-link">Botón de Arrepentimiento</a>
+      </div>
     </div>
   </header>
 
@@ -511,6 +606,7 @@
         <div>
           <h3 class="footer-heading">Información y legales</h3>
           <ul class="footer-links">
+            <li><a href="/arrepentimiento" class="footer-retract-link">Botón de Arrepentimiento</a></li>
             <li><a href="/privacidad">Política de privacidad</a></li>
             <li><a href="/terminos">Términos y condiciones</a></li>
             <li><a href="/cookies">Aviso de cookies</a></li>
@@ -528,7 +624,7 @@
 
   <!-- FAB (Floating Action Button) -->
   <button type="button" class="fab-quote" id="fab-quote" aria-label="Ir al cotizador de trabajos">
-    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M4 20h16"></path>
       <path d="M6 16l9.5-9.5a2.1 2.1 0 0 1 3 3L9 19l-4 1 1-4z"></path>
     </svg>
@@ -536,20 +632,20 @@
 
   <!-- Tab bar fija inferior solo en móvil -->
   <nav class="mobile-tabbar" aria-label="Navegación móvil">
-    <a href="#inicio" class="tabbar-link is-active" data-tab="inicio">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
+    <a href="#inicio" class="tabbar-link is-active" data-tab="inicio" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"></path><path d="M5 10v10h14V10"></path></svg>
       <span>Inicio</span>
     </a>
     <a href="#armador" class="tabbar-link" data-tab="armador">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="6"></rect><path d="M6 10v10M18 10v10M6 15h12"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="6"></rect><path d="M6 10v10M18 10v10M6 15h12"></path></svg>
       <span>Armar</span>
     </a>
     <a href="#cotizador" class="tabbar-link" data-tab="cotizador">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h4M8 16h8"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 7h8M8 12h4M8 16h8"></path></svg>
       <span>Cotizar</span>
     </a>
     <button type="button" class="tabbar-link" id="open-menu-sheet" aria-expanded="false" aria-controls="info-sheet">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg>
       <span>Más</span>
     </button>
   </nav>
@@ -582,6 +678,7 @@
     <div class="sheet-block" style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
       <a href="#cobertura" class="btn btn-ghost" id="sheet-go-map">Ver mapa Salta Capital</a>
       <a href="#cotizador" class="btn btn-primary" id="sheet-go-quote">Ir al cotizador</a>
+      <a href="/arrepentimiento" class="btn btn-text" style="width: 100%; justify-content: flex-start; padding-left: 0; text-decoration: underline;">Botón de Arrepentimiento (Ley 24.240)</a>
     </div>
   </div>
 
@@ -591,20 +688,19 @@
     <button type="button" class="snackbar-action" id="snackbar-action" hidden>Deshacer</button>
   </div>
 
-  <!-- Aviso de cookies (Video 6, ítem 5) -->
-  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Aviso de cookies">
-    <p>Almacenamiento técnico local para tu borrador. <a href="/cookies">Ver detalle</a>.</p>
+  <!-- Aviso de cookies simétrico con soporte GPC (Ley 25.326) -->
+  <div class="cookie-banner" id="cookie-banner" role="dialog" aria-label="Preferencias de privacidad y cookies">
+    <p>Usamos almacenamiento local solo si lo autorizás para guardar tu borrador y estadísticas anónimas. Respetamos la señal Global Privacy Control (GPC). <a href="/cookies">Ver detalle</a>.</p>
     <div class="cookie-actions">
-      <button type="button" class="btn btn-primary cookie-btn" id="cookie-accept">Aceptar</button>
-      <button type="button" class="btn btn-ghost cookie-btn" id="cookie-essential">Esenciales</button>
+      <button type="button" class="btn-cmp cookie-btn" id="cookie-accept">Aceptar</button>
+      <button type="button" class="btn-cmp cookie-btn" id="cookie-reject">Rechazar</button>
     </div>
   </div>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" crossorigin="anonymous" defer></script>
-  <script src="/scripts/siteConfig.js?v=20261224a" defer></script>
-  <script src="/mapa/salta-map.js?v=20261224a" defer></script>
-  <script src="/scripts/app.js?v=20261224a" defer></script>
-  <script src="/scripts/examples.js?v=20261224a" defer></script>
-  <script src="/scripts/builder.js?v=20261224a" defer></script>
+  <script src="/scripts/siteConfig.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
+  <script src="/mapa/salta-map.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
+  <script src="/scripts/app.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
+  <script src="/scripts/examples.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
+  <script src="/scripts/builder.js?v=20261225a" nonce="__CSP_NONCE__" defer></script>
 </body>
 </html>

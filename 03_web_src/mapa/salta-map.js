@@ -1,8 +1,10 @@
 /**
- * Mapa personalizado gratuito para Salta Capital usando MapLibre GL JS + OpenFreeMap
- * sin clave de API y pintado con la paleta industrial de Forja y Veta.
+ * Mapa personalizado gratuito para Salta Capital usando MapLibre GL JS v5.24.2 (autoalojado)
+ * + OpenFreeMap sin clave de API, carga diferida con IntersectionObserver y popup DOM seguro.
  */
 (function initSaltaMap() {
+  'use strict';
+
   const container = document.getElementById('salta-map');
   if (!container) return;
 
@@ -10,6 +12,10 @@
   const center = Array.isArray(cfg.mapCenter) ? cfg.mapCenter : [-65.4117, -24.7859];
   const zoom = typeof cfg.mapZoom === 'number' ? cfg.mapZoom : 12.2;
   const zones = Array.isArray(cfg.coverageZones) ? cfg.coverageZones : [];
+  const MAPLIBRE_CSS_URL = '/vendor/maplibre/maplibre-gl.css';
+  const MAPLIBRE_JS_URL = '/vendor/maplibre/maplibre-gl.js';
+
+  let started = false;
 
   function renderFallback() {
     container.replaceChildren();
@@ -33,6 +39,42 @@
     box.appendChild(sub);
     box.appendChild(list);
     container.appendChild(box);
+  }
+
+  function loadStylesheet(href) {
+    return new Promise((resolve, reject) => {
+      if (document.querySelector(`link[rel="stylesheet"][href="${href}"]`)) {
+        resolve();
+        return;
+      }
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = href;
+      link.addEventListener('load', () => resolve(), { once: true });
+      link.addEventListener('error', () => reject(new Error('maplibre_css_error')), { once: true });
+      document.head.appendChild(link);
+    });
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      if (window.maplibregl) {
+        resolve();
+        return;
+      }
+      const existing = document.querySelector(`script[src="${src}"]`);
+      if (existing) {
+        existing.addEventListener('load', () => resolve(), { once: true });
+        existing.addEventListener('error', () => reject(new Error('maplibre_js_error')), { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.src = src;
+      script.async = true;
+      script.addEventListener('load', () => resolve(), { once: true });
+      script.addEventListener('error', () => reject(new Error('maplibre_js_error')), { once: true });
+      document.head.appendChild(script);
+    });
   }
 
   function applyBrandPalette(map) {
@@ -71,7 +113,7 @@
           }
         } else if (type === 'symbol') {
           try {
-            map.setPaintProperty(layer.id, 'text-color', '#B8C1C9');
+            map.setPaintProperty(layer.id, 'text-color', '#C8CED3');
             map.setPaintProperty(layer.id, 'text-halo-color', '#111316');
             map.setPaintProperty(layer.id, 'text-halo-width', 1.2);
           } catch (_err) {
@@ -135,7 +177,32 @@
     }
   }
 
-  function start() {
+  function buildPopupNode() {
+    const wrap = document.createElement('div');
+    wrap.style.color = '#111316';
+    wrap.style.fontFamily = 'Archivo, sans-serif';
+    wrap.style.fontSize = '13px';
+    wrap.style.lineHeight = '1.45';
+    wrap.style.padding = '2px 4px';
+
+    const title = document.createElement('strong');
+    title.textContent = 'Forja y Veta';
+    wrap.appendChild(title);
+    wrap.appendChild(document.createElement('br'));
+
+    const city = document.createElement('span');
+    city.textContent = 'Salta Capital y alrededores';
+    wrap.appendChild(city);
+    wrap.appendChild(document.createElement('br'));
+
+    const hours = document.createElement('span');
+    hours.textContent = 'Lun a Sáb, 09:00 a 19:00';
+    wrap.appendChild(hours);
+
+    return wrap;
+  }
+
+  function initMapInstance() {
     if (!window.maplibregl) {
       renderFallback();
       return;
@@ -158,21 +225,13 @@
 
     map.addControl(new window.maplibregl.NavigationControl({ showCompass: false }), 'top-right');
 
-    const fallbackTimer = setTimeout(() => {
-      if (!map.loaded()) {
-        // Mantener el mapa si ya está cargando, pero avisar solo si falló totalmente
-      }
-    }, 6000);
-
     map.on('error', () => {
-      clearTimeout(fallbackTimer);
       if (!map.loaded()) {
         renderFallback();
       }
     });
 
     map.on('style.load', () => {
-      clearTimeout(fallbackTimer);
       applyBrandPalette(map);
       addCoverageOverlay(map);
     });
@@ -186,15 +245,12 @@
     const img = document.createElement('img');
     img.src = '/assets/map-marker.jpg';
     img.alt = 'Forja y Veta Salta Capital';
+    img.width = 44;
+    img.height = 44;
     markerBtn.appendChild(img);
 
-    const popup = new window.maplibregl.Popup({ offset: 34, closeButton: false }).setHTML(
-      '<div style="color:#111316;font-family:Archivo,sans-serif;font-size:13px;line-height:1.4;padding:2px 4px;">' +
-      '<strong>Forja y Veta</strong><br>' +
-      'Salta Capital y alrededores<br>' +
-      'Lun a Sáb, 09:00 a 19:00' +
-      '</div>'
-    );
+    const popup = new window.maplibregl.Popup({ offset: 34, closeButton: false })
+      .setDOMContent(buildPopupNode());
 
     new window.maplibregl.Marker({ element: markerBtn, anchor: 'center' })
       .setLngLat(center)
@@ -202,9 +258,29 @@
       .addTo(map);
   }
 
-  if (document.readyState === 'complete') {
-    start();
+  async function bootMapLazy() {
+    if (started) return;
+    started = true;
+    try {
+      await loadStylesheet(MAPLIBRE_CSS_URL);
+      await loadScript(MAPLIBRE_JS_URL);
+      initMapInstance();
+    } catch (_err) {
+      renderFallback();
+    }
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        bootMapLazy();
+      }
+    }, { rootMargin: '320px' });
+    observer.observe(container);
+  } else if (document.readyState === 'complete') {
+    bootMapLazy();
   } else {
-    window.addEventListener('load', start, { once: true });
+    window.addEventListener('load', bootMapLazy, { once: true });
   }
 })();

@@ -3,13 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aviso de cookies | Forja y Veta</title>
-  <meta name="description" content="Información sobre el uso mínimo de cookies y almacenamiento local en el sitio de Forja y Veta.">
+  <title>Aviso de cookies y almacenamiento local | Forja y Veta</title>
+  <meta name="description" content="Información sobre preferencias simétricas de cookies, soporte Global Privacy Control (GPC) y almacenamiento local en Forja y Veta.">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles/main.css?v=20261224a">
+  <link rel="stylesheet" href="/styles/main.css?v=20261225a">
 </head>
 <body class="legal-page">
   <header class="legal-header">
@@ -17,29 +14,37 @@
       <img src="/assets/logo.svg" alt="Forja y Veta" width="32" height="32">
       <span>Forja y Veta</span>
     </a>
-    <a href="/" class="btn btn-ghost" style="min-height: 40px; padding: 0.4rem 1rem; font-size: 0.88rem;">Volver al inicio</a>
+    <a href="/" class="btn btn-ghost" style="min-height: 44px; padding: 0.45rem 1rem; font-size: 0.88rem;">Volver al inicio</a>
   </header>
 
   <main class="legal-main">
-    <h1>Aviso de cookies</h1>
-    <p class="legal-updated">Última actualización: 23 de diciembre de 2026</p>
+    <h1>Aviso de cookies y almacenamiento local</h1>
+    <p class="legal-updated">Última actualización: 25 de diciembre de 2026</p>
 
-    <p>Este sitio prioriza la privacidad y no utiliza cookies publicitarias ni rastreadores entre sitios web.</p>
+    <p>Este sitio prioriza tu privacidad: no utiliza cookies publicitarias de terceros, píxeles de seguimiento entre sitios ni fuentes externas de Google.</p>
 
-    <h2>Almacenamiento local utilizado</h2>
+    <h2>Control simétrico y Global Privacy Control (GPC)</h2>
+    <p>El aviso inicial ofrece botones visualmente equivalentes de <strong>"Aceptar"</strong> y <strong>"Rechazar"</strong>. Ningún evento de analítica interna (<code>POST /api/events</code>) se envía hasta que otorgues consentimiento expreso. Si tu navegador emite la señal <strong>Global Privacy Control (<code>navigator.globalPrivacyControl === true</code>)</strong>, el sitio la respeta automáticamente dejando la analítica desactivada.</p>
+
+    <h2>Claves de almacenamiento en tu navegador</h2>
     <ul>
-      <li><strong>Preferencia de aviso (<code>forjayveta_cookie_choice_v1</code>):</strong> guarda si aceptaste o elegiste solo esenciales para no volver a mostrarte el aviso en cada visita.</li>
-      <li><strong>Borrador del cotizador (<code>forjayveta_quote_draft_v1</code>):</strong> solo si hacés clic en "Aceptar", conserva temporalmente tus medidas en tu propio navegador para retomar la consulta más tarde.</li>
+      <li><strong>Preferencia de consentimiento (<code>forjayveta_consent_v2</code>, localStorage):</strong> registra tu decisión (<code>analytics</code>, indicador <code>gpc</code> y marca de tiempo) para no volver a mostrarte el aviso en cada visita.</li>
+      <li><strong>Borrador del cotizador (<code>forjayveta_quote_draft_v1</code>, localStorage):</strong> solo si hacés clic en "Aceptar", conserva temporalmente tus medidas y selecciones en tu propio navegador para retomar la consulta más tarde.</li>
+      <li><strong>Atribución temporal de campaña (<code>fv_utm_v1</code>, sessionStorage):</strong> si llegás desde un enlace con parámetros UTM (<code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_content</code>), se guardan únicamente durante la sesión actual para identificar el origen interno de la consulta en el servidor sin modificar el enlace de WhatsApp.</li>
     </ul>
 
-    <h2>Cómo borrar estos datos</h2>
-    <p>Podés eliminarlos en cualquier momento desde la configuración de privacidad de tu navegador borrando los datos del sitio, o seleccionando "Esenciales" en el aviso inicial.</p>
+    <h2>Cómo cambiar o borrar estos datos</h2>
+    <p>Podés eliminar estas claves en cualquier momento desde la configuración de privacidad de tu navegador borrando los datos del sitio, o elegir "Rechazar" en el aviso inicial.</p>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-bottom" style="padding-top: 0;">
       <span>Forja y Veta. Salta Capital, Argentina.</span>
-      <a href="/privacidad" style="text-decoration: underline;">Política de privacidad</a>
+      <div style="display: flex; gap: 1.25rem; flex-wrap: wrap;">
+        <a href="/arrepentimiento" style="text-decoration: underline;">Botón de Arrepentimiento</a>
+        <a href="/privacidad" style="text-decoration: underline;">Política de privacidad</a>
+        <a href="/terminos" style="text-decoration: underline;">Términos y condiciones</a>
+      </div>
     </div>
   </footer>
 </body>

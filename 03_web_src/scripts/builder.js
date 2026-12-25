@@ -69,17 +69,6 @@
     state.lastInteractSentAt = now;
     if (typeof window.forjaSendAnalytics === 'function') {
       window.forjaSendAnalytics('builder_interact', state.serviceId);
-      return;
-    }
-    try {
-      fetch('/api/events', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ event: 'builder_interact', detail: state.serviceId }),
-        keepalive: true,
-      }).catch(() => {});
-    } catch (_err) {
-      // Silencioso
     }
   }
 
@@ -318,7 +307,7 @@
     const tx = svgEl('text', {
       x: dimX + 8,
       y: midY + 4,
-      fill: '#B8C1C9',
+      fill: '#C8CED3',
       'font-family': 'IBM Plex Mono, monospace',
       'font-size': 10,
       'font-weight': 600,
@@ -415,7 +404,7 @@
     const headTxt = svgEl('text', {
       x: 28,
       y: 34,
-      fill: '#929DA7',
+      fill: '#ABB5BE',
       'font-family': 'IBM Plex Mono, monospace',
       'font-size': 10,
       'letter-spacing': '0.06em',
@@ -441,7 +430,7 @@
         x: 473,
         y: 35.5,
         'text-anchor': 'middle',
-        fill: '#FF7A68',
+        fill: '#FF9485',
         'font-family': 'IBM Plex Mono, monospace',
         'font-size': 9.2,
         'font-weight': 600,
@@ -651,7 +640,7 @@
           x: x0 + drawW - 38,
           y: topY - 19,
           'text-anchor': 'middle',
-          fill: '#B8C1C9',
+          fill: '#C8CED3',
           'font-family': 'IBM Plex Mono, monospace',
           'font-size': 9,
         });
@@ -743,7 +732,7 @@
           x: x0 + 94,
           y: legY + 38,
           'text-anchor': 'middle',
-          fill: '#FF7A68',
+          fill: '#FF9485',
           'font-family': 'IBM Plex Mono, monospace',
           'font-size': 8.5,
         });
@@ -1330,7 +1319,7 @@
         x: 280,
         y: 294,
         'text-anchor': 'middle',
-        fill: '#B8C1C9',
+        fill: '#C8CED3',
         'font-family': 'IBM Plex Mono, monospace',
         'font-size': 10.5,
       });
@@ -1342,7 +1331,7 @@
     const footCaption = svgEl('text', {
       x: 28,
       y: 334,
-      fill: '#929DA7',
+      fill: '#ABB5BE',
       'font-family': 'IBM Plex Mono, monospace',
       'font-size': 9.2,
     });
@@ -1676,7 +1665,7 @@
         barLbl.appendChild(el('strong', 'mono', `${wObj.hardnessScore}%`));
         const track = el('div', 'bld-meter-track');
         const fill = el('div', 'bld-meter-fill');
-        fill.style.width = `${wObj.hardnessScore}%`;
+        fill.style.transform = `scaleX(${Math.max(0, Math.min(1, wObj.hardnessScore / 100)).toFixed(3)})`;
         track.appendChild(fill);
         barWrap.appendChild(barLbl);
         barWrap.appendChild(track);
@@ -1719,13 +1708,17 @@
     if (stage) {
       stage.replaceChildren();
       if (state.previewMode === 'photo') {
-        const img = document.createElement('img');
-        img.className = 'bld-preview-photo';
-        img.src = m.service.image;
-        img.alt = m.service.alt;
-        img.width = 960;
-        img.height = 720;
-        stage.appendChild(img);
+        if (typeof window.forjaCreateAvifPicture === 'function') {
+          stage.appendChild(window.forjaCreateAvifPicture(m.service.image, m.service.alt, 'bld-preview-photo', 960, 720, false));
+        } else {
+          const img = document.createElement('img');
+          img.className = 'bld-preview-photo';
+          img.src = m.service.image;
+          img.alt = m.service.alt;
+          img.width = 960;
+          img.height = 720;
+          stage.appendChild(img);
+        }
       } else {
         stage.appendChild(buildBlueprintSvg(m));
         stage.appendChild(buildBlueprintLegend(m));
@@ -1776,7 +1769,7 @@
         head.appendChild(el('strong', 'mono', row.txt));
         const track = el('div', 'bld-meter-track');
         const fill = el('div', 'bld-meter-fill');
-        fill.style.width = `${row.score}%`;
+        fill.style.transform = `scaleX(${Math.max(0, Math.min(1, row.score / 100)).toFixed(3)})`;
         track.appendChild(fill);
         item.appendChild(head);
         item.appendChild(track);
