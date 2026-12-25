@@ -5,7 +5,7 @@
 - **Usuario (`@handle`) recomendado:** `@forjayveta` (corto, sin guiones bajos ni números)
 - **Nombre de perfil (SEO en redes):** `Forja y Veta | Muebles en madera y metal`
 - **Ciudad base:** Salta Capital, Argentina
-- **Modalidad de trabajo:** Sin taller físico ni local al público. Todo trabajo se fabrica a medida en talleres alquilados bajo pedido o se construye y repara directamente en el domicilio / obra del cliente.
+- **Modalidad de trabajo:** Fabricación en taller a puerta cerrada exclusivamente por encargo (sin local comercial ni taller físico abierto al público para visitas). Las estructuras grandes y los arreglos de soldadura se ejecutan directamente en el domicilio / obra del cliente en toda Salta Capital (Zona Sur, Centro, Zona Norte y alrededores).
 - **Sin talles estándar:** Cada pieza se dimensiona al milímetro según el espacio real.
 
 ## Paleta Oficial — Sofisticación Industrial (Video 14)

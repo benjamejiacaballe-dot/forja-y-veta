@@ -8,7 +8,7 @@ window.FORJA_CONFIG = {
   handle: '@forjayveta',
   city: 'Salta Capital, Argentina',
   hours: 'Lunes a Sábado, 09:00 a 19:00',
-  modalityNote: 'Sin local ni taller al público. Trabajos en tu casa o fabricados en taller alquilado bajo pedido.',
+  modalityNote: 'Fabricación en taller a puerta cerrada exclusivamente por encargo (sin local ni taller físico abierto al público) y trabajos a domicilio en toda Salta Capital.',
   exclusionNote: 'No fabricamos ni reparamos puertas ni portones.',
 
   // Cotización de referencia del dólar blue
@@ -21,18 +21,19 @@ window.FORJA_CONFIG = {
   whatsappConfigured: false,
 
   coverageZones: [
+    'Zona Sur (Limache, Santa Ana, El Tribuno, Intersindical, San Remo, San Luis)',
+    'Zona Norte (Castañares, Ciudad del Milagro, Huaico, Parque Belgrano)',
     'Centro',
     'Tres Cerritos',
     'Grand Bourg',
-    'Zona Norte',
-    'Zona Sur',
     'San Lorenzo',
     'Vaqueros',
     'Cerrillos',
   ],
 
-  mapCenter: [-65.4117, -24.7859],
-  mapZoom: 12.2,
+  mapCenter: [-65.4200, -24.7980],
+  mapZoom: 10.8,
+  mapBounds: [[-65.520, -24.910], [-65.320, -24.690]],
 
   services: [
     {
@@ -48,7 +49,7 @@ window.FORJA_CONFIG = {
       baseAreaCm2: 180 * 90,
       defaultDims: { width: 180, depth: 90, height: 75 },
       baseLoadKg: 140,
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
       leadTime: '12 a 20 días',
       thicknessMm: { pino_tratado: 22, paraiso_macizo: 32, petiribi_lapacho: 32, a_definir: 30 },
       sliderBounds: { width: [90, 320, 5], depth: [50, 120, 5], height: [38, 82, 1] },
@@ -86,7 +87,7 @@ window.FORJA_CONFIG = {
       baseAreaCm2: 140 * 70,
       defaultDims: { width: 140, depth: 70, height: 75 },
       baseLoadKg: 95,
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
       leadTime: '10 a 18 días',
       thicknessMm: { pino_tratado: 22, paraiso_macizo: 32, petiribi_lapacho: 32, a_definir: 28 },
       sliderBounds: { width: [90, 240, 5], depth: [50, 150, 5], height: [68, 82, 1] },
@@ -105,7 +106,7 @@ window.FORJA_CONFIG = {
       baseAreaCm2: 150 * 200,
       defaultDims: { width: 150, depth: 35, height: 200 },
       baseLoadKg: 180,
-      modality: 'Taller alquilado o armado en casa',
+      modality: 'Fabricación en taller o armado en casa',
       leadTime: '12 a 22 días',
       thicknessMm: { pino_tratado: 22, paraiso_macizo: 28, petiribi_lapacho: 30, a_definir: 25 },
       sliderBounds: { width: [60, 300, 5], depth: [25, 60, 1], height: [50, 280, 5] },
@@ -124,7 +125,7 @@ window.FORJA_CONFIG = {
       baseAreaCm2: 180 * 65,
       defaultDims: { width: 180, depth: 65, height: 100 },
       baseLoadKg: 165,
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
       leadTime: '12 a 22 días',
       thicknessMm: { pino_tratado: 25, paraiso_macizo: 32, petiribi_lapacho: 34, a_definir: 32 },
       sliderBounds: { width: [110, 320, 5], depth: [45, 110, 5], height: [88, 112, 1] },
@@ -143,7 +144,7 @@ window.FORJA_CONFIG = {
       baseAreaCm2: 200 * 90,
       defaultDims: { width: 200, depth: 90, height: 78 },
       baseLoadKg: 150,
-      modality: 'Taller alquilado + colocación',
+      modality: 'Fabricación en taller + colocación',
       leadTime: '14 a 28 días',
       thicknessMm: { pino_tratado: 22, paraiso_macizo: 32, petiribi_lapacho: 32, a_definir: 30 },
       sliderBounds: { width: [100, 400, 10], depth: [45, 120, 5], height: [72, 118, 1] },
@@ -457,7 +458,7 @@ window.FORJA_CONFIG = {
       image: '/assets/hero-mesa.webp',
       alt: 'Mesa de comedor para ocho personas con tapa de paraíso tono roble miel y base de acero negro mate',
       desc: 'Tapa amplia con veta continua para reuniones familiares en comedores integrados de Salta Capital, apoyada sobre bastidor rígido en caño 50×50.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'mesa-ratona-doble',
@@ -474,7 +475,7 @@ window.FORJA_CONFIG = {
       image: '/assets/mesa-ratona.webp',
       alt: 'Mesa ratona industrial de dos niveles con tapa en madera maciza oscura, estante inferior de listones y marco de hierro negro mate',
       desc: 'Formato bajo con estante inferior para revistas o bandejas, pensado para livings compactos o amplios sin recargar visualmente.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'escritorio-l-doble',
@@ -491,7 +492,7 @@ window.FORJA_CONFIG = {
       image: '/assets/escritorio-l.webp',
       alt: 'Escritorio esquinero en L con tapa de madera natural mate y estructura rígida de caño negro mate',
       desc: 'Puesto de trabajo esquinero para dos monitores y notebook con canalización oculta de cables y arriostre lateral firme.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'escritorio-compacto',
@@ -508,7 +509,7 @@ window.FORJA_CONFIG = {
       image: '/assets/escritorio.webp',
       alt: 'Escritorio compacto de estudio en pino tono roble miel y estructura en gris grafito satinado',
       desc: 'Alternativa liviana y cuidada en presupuesto para dormitorios o departamentos céntricos que necesitan una mesa firme.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'biblioteca-piso-techo',
@@ -542,7 +543,7 @@ window.FORJA_CONFIG = {
       image: '/assets/rack-tv.webp',
       alt: 'Rack bajo horizontal para TV y audio en madera oscura maciza y estructura de acero negro mate con estante inferior y pasacables',
       desc: 'Perfil bajo en madera dura con pasaje ordenado para consolas, sintoamplificador y cables fuera de la vista.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'isla-cocina-abierta',
@@ -559,7 +560,7 @@ window.FORJA_CONFIG = {
       image: '/assets/barra-isla.webp',
       alt: 'Isla desayunadora alta con mesada de paraíso roble miel, base de acero negro mate y apoyapiés',
       desc: 'Superficie de apoyo y desayunador para integrar cocina y living, con apoyapiés soldado y regatones para cerámicos.',
-      modality: 'Taller alquilado bajo pedido',
+      modality: 'Fabricación en taller por encargo',
     },
     {
       id: 'barra-quincho-uv',
@@ -576,7 +577,7 @@ window.FORJA_CONFIG = {
       image: '/assets/barra-quincho.webp',
       alt: 'Barra exterior para quincho en madera dura sellada y estructura de acero óxido sellado 50×50 con apoyapiés bajo iluminación cálida',
       desc: 'Terminada con sellador UV y antióxido para bancarse sol de galería, asados y humedad en patios de San Lorenzo o Zona Norte.',
-      modality: 'Taller alquilado o armado en quincho',
+      modality: 'Fabricación en taller o armado en quincho',
     },
     {
       id: 'mostrador-cafeteria',
@@ -593,7 +594,7 @@ window.FORJA_CONFIG = {
       image: '/assets/mostrador-local.webp',
       alt: 'Mostrador comercial con varillado vertical en madera de paraíso tono roble miel y marco de acero negro mate',
       desc: 'Frente con varillas verticales en paraíso, estante operativo interno y tapa reforzada de 40 mm para atención diaria en locales.',
-      modality: 'Taller alquilado + colocación en local',
+      modality: 'Fabricación en taller + colocación en local',
     },
     {
       id: 'pergola-patio',

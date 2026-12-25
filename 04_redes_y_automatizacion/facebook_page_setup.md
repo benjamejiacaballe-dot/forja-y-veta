@@ -23,7 +23,7 @@ Cotizá tu trabajo en el enlace.
 ```text
 Trabajamos madera maciza y acero estructural a medida en Salta Capital.
 
-Sin local ni medidas estándar: fabricamos bajo pedido en taller alquilado o ejecutamos el trabajo directamente en tu casa.
+Sin local ni medidas estándar: fabricamos en taller por encargo o ejecutamos el trabajo directamente en tu casa.
 
 Qué hacemos:
 - Mesas de comedor y ratonas
@@ -41,5 +41,5 @@ Los precios de referencia en pesos argentinos se actualizan con el dólar blue. 
 
 ## 4. Respuestas Guardadas (Messenger)
 - **Precio / Presupuesto:** "¡Hola! Los trabajos son 100 % a medida según el espacio. Podés ver los rangos orientativos en pesos y armar tu consulta en 3 pasos desde nuestra web. Si ya tenés medidas o una foto de referencia, pasámelas por acá y te armamos el presupuesto."
-- **¿Tienen taller para visitar?:** "No contamos con taller ni local al público. Fabricamos por pedido en talleres alquilados y también realizamos estructuras y arreglos de soldadura directamente en tu domicilio dentro de Salta Capital y alrededores."
+- **¿Tienen local o taller para visitar?:** "Trabajamos en taller a puerta cerrada exclusivamente por encargo (sin local ni taller físico abierto al público para visitas). También realizamos estructuras y arreglos de soldadura por arco eléctrico directamente en tu domicilio en toda Salta Capital —Zona Sur, Centro, Zona Norte y alrededores—."
 - **Puertas y portones:** "Gracias por consultar, por el momento no fabricamos ni reparamos puertas ni portones. Sí trabajamos muebles en madera y metal, pérgolas, entrepisos livianos, escaleras y soldadura de estructuras o muebles."

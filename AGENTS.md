@@ -48,7 +48,7 @@ card.appendChild(title);
 
 ### SIEMPRE HACER (sin preguntar)
 - Preservar intactos los precios base USD/ARS, el redondeo al millar y la matemática del cotizador al dólar blue `$1.705` (`23/12/2026`).
-- Conservar las 12 fotos únicas en `#proyectos`, la modalidad sin taller/showroom físico ni talles estándar, y el aviso de exclusión de puertas y portones.
+- Conservar las 12 fotos únicas en `#proyectos`, la modalidad de fabricación en taller a puerta cerrada por encargo (sin local ni taller físico abierto al público ni talles estándar), y el aviso de exclusión de puertas y portones.
 - Correr `npm run check`, `node scripts/secret-scan.mjs` y `node scripts/antigravity-stop-gate.mjs` tras cada cambio estructural.
 
 ### PREGUNTAR PRIMERO (pausar y esperar confirmación)

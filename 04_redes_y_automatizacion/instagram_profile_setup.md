@@ -29,9 +29,9 @@ Cotizá tu trabajo en el enlace:
 | **Envíos** | `highlight-envios.png` | Mapa de cobertura en Salta Capital (Tres Cerritos, Grand Bourg, Zona Norte, Zona Sur, San Lorenzo, Vaqueros, Cerrillos) y explicación de entrega/armado en obra. |
 | **Cómo comprar** | `highlight-como-comprar.png` | 3 placas simples: 1) Elegís pieza o mandás boceto y medidas, 2) Recibís presupuesto claro en pesos, 3) Coordinamos seña y fabricación o trabajo a domicilio. |
 | **Reseñas** | `highlight-resenas.png` | Empezar con una placa de "Compromiso de entrega": foto del trabajo terminado + aprobación del cliente antes del saldo final. Ir sumando capturas reales de clientes a medida que salgan obras. |
-| **Preguntas** | `highlight-preguntas.png` | ¿Tienen local? (No, vamos a tu domicilio o fabricamos en taller alquilado bajo pedido). ¿Hacen puertas o portones? (No). ¿Cómo se calculan los precios? (Referencia al dólar blue del día, confirmada en pesos al cerrar). |
+| **Preguntas** | `highlight-preguntas.png` | ¿Tienen local? (Trabajamos en taller a puerta cerrada por encargo, sin atención al público, y vamos a tu domicilio en toda Salta Capital). ¿Hacen puertas o portones? (No). ¿Cómo se calculan los precios? (Referencia al dólar blue del día, confirmada en pesos al cerrar). |
 
-## 5. Primeras 6 Publicaciones (sin necesidad de taller físico)
+## 5. Primeras 6 Publicaciones (sin local abierto al público)
 1. **Post presentación (carrusel 4 placas):** Qué es Forja y Veta, la paleta industrial y cómo pedir a medida en Salta Capital.
 2. **Reel / Post mesa protagonista:** `hero-mesa.webp` explicando por qué el caño estructural + madera maciza no se afloja como los muebles aglomerados.
 3. **Post educativo:** "3 medidas que conviene tomar antes de pedir una barra o escritorio" (largo útil, profundidad y despeje de sillas).

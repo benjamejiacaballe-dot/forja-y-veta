@@ -10,15 +10,15 @@
 - **CTA único principal:** Cotizar trabajo (`#cotizador` -> mensaje estructurado con prefijo `[FORJA Y VETA — Carpintería madera y metal]`).
 
 ## Modalidad y Límites Operativos (hechos verificados)
-- **Sin local ni taller físico al público:** No existe showroom ni dirección de atención presencial.
+- **Fabricación en taller a puerta cerrada por encargo:** No contamos con local comercial ni taller físico abierto al público para visitas.
 - **Sin talles estándar:** Toda pieza se dimensiona desde cero según las medidas reales del espacio.
-- **Dónde se construye:** Los muebles se fabrican en talleres alquilados bajo pedido; las estructuras grandes y los arreglos de soldadura se ejecutan directamente en el domicilio u obra del cliente.
+- **Dónde se construye:** Los muebles se fabrican en taller a puerta cerrada exclusivamente por encargo; las estructuras grandes y los arreglos de soldadura se ejecutan directamente en el domicilio u obra del cliente.
 - **Proceso de soldadura exclusivo:** Únicamente **soldadura por arco eléctrico (electrodo revestido)**. En el plano técnico SVG se etiqueta `'ARCO ELÉC.'`.
 - **Exclusión explícita:** **NO fabricamos ni reparamos puertas ni portones.**
 - **Honestidad editorial:** Cero testimonios inventados, cero reseñas autodeclaradas, cero métricas o contadores ficticios de clientes.
 
 ## Zonas de Cobertura Habitual
-- Salta Capital: Centro, Tres Cerritos, Grand Bourg, Zona Norte, Zona Sur.
+- Toda Salta Capital: Zona Sur (Limache, Santa Ana, El Tribuno, Intersindical, San Remo, San Luis), Zona Norte (Castañares, Ciudad del Milagro, Huaico, Parque Belgrano), Centro, Tres Cerritos, Grand Bourg.
 - Alrededores: San Lorenzo, Vaqueros, Cerrillos.
 
 ## Tipo de Cambio de Referencia
@@ -29,11 +29,11 @@
 ## Los 7 Servicios Base y Precios Referenciales
 | ID | Servicio | Categoría | Base USD | Rango ARS ref. (`$1.705`) | Modalidad |
 | --- | --- | --- | --- | --- | --- |
-| `mesas` | Mesas de comedor y ratonas | Muebles | 320 – 680 | `$546.000` – `$1.159.000` | Taller alquilado bajo pedido |
-| `escritorios` | Escritorios y estaciones de trabajo | Muebles | 220 – 480 | `$375.000` – `$818.000` | Taller alquilado bajo pedido |
-| `estanterias` | Estanterías, bibliotecas y racks | Muebles | 260 – 620 | `$443.000` – `$1.057.000` | Taller alquilado o armado en casa |
-| `barras` | Barras desayunadoras e islas | Muebles | 380 – 790 | `$648.000` – `$1.347.000` | Taller alquilado bajo pedido |
-| `propuesta` | Mobiliario a propuesta y locales | Muebles | 350 – 950 | `$597.000` – `$1.620.000` | Taller alquilado + colocación |
+| `mesas` | Mesas de comedor y ratonas | Muebles | 320 – 680 | `$546.000` – `$1.159.000` | Fabricación en taller por encargo |
+| `escritorios` | Escritorios y estaciones de trabajo | Muebles | 220 – 480 | `$375.000` – `$818.000` | Fabricación en taller por encargo |
+| `estanterias` | Estanterías, bibliotecas y racks | Muebles | 260 – 620 | `$443.000` – `$1.057.000` | Fabricación en taller o armado en casa |
+| `barras` | Barras desayunadoras e islas | Muebles | 380 – 790 | `$648.000` – `$1.347.000` | Fabricación en taller por encargo |
+| `propuesta` | Mobiliario a propuesta y locales | Muebles | 350 – 950 | `$597.000` – `$1.620.000` | Fabricación en taller + colocación |
 | `estructuras` | Estructuras grandes en la casa | Estructuras | 580 – 1.950 | `$989.000` – `$3.325.000` | Obra directa en domicilio |
 | `soldadura` | Arreglos de soldadura a domicilio | Soldadura | 45 – 190 | `$77.000` – `$324.000` | Trabajo directo en domicilio |
 
