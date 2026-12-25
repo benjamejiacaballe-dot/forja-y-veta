@@ -6,7 +6,7 @@
 - **Arquetipo de negocio:** Servicio / oficio artesanal a medida (carpintería en madera y acero estructural).
 - **Ubicación base:** Salta Capital, Argentina.
 - **Horarios de atención y coordinación:** Lunes a sábado, 09:00 a 19:00.
-- **WhatsApp:** Línea nueva pendiente de activación (`+54 9 387 XXX-XXXX`). Configurable sin recompilar vía variables de entorno `WHATSAPP_NUMBER` y `WHATSAPP_DISPLAY`.
+- **WhatsApp:** Línea oficial activa `+54 9 387 685-6402` (`wa.me/5493876856402`). Configurable sin recompilar vía variables de entorno `WHATSAPP_NUMBER` y `WHATSAPP_DISPLAY`.
 - **CTA único principal:** Cotizar trabajo (`#cotizador` -> mensaje estructurado con prefijo `[FORJA Y VETA — Carpintería madera y metal]`).
 
 ## Modalidad y Límites Operativos (hechos verificados)

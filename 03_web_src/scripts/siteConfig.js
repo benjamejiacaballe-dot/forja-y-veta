@@ -1,7 +1,7 @@
 /**
  * Único archivo de configuración editable para Forja y Veta.
- * Editá aquí el número de WhatsApp cuando compres la línea nueva
- * y la cotización del dólar blue para actualizar todos los precios ARS.
+ * WhatsApp Business activo: +54 9 387 685-6402 (editable vía env vars en Cloud Run).
+ * Editá dolarBlueArs y dolarBlueDate para actualizar todos los precios ARS.
  */
 window.FORJA_CONFIG = {
   brandName: 'Forja y Veta',
@@ -15,10 +15,10 @@ window.FORJA_CONFIG = {
   dolarBlueArs: 1705,
   dolarBlueDate: '23/12/2026',
 
-  // Configuración de WhatsApp (cuando compres el número nuevo, completá estos 3 campos)
-  whatsappNumber: '5493870000000',
-  whatsappDisplay: '+54 9 387 XXX-XXXX (próximamente)',
-  whatsappConfigured: false,
+  // Configuración de WhatsApp Business compartida (enrutada por encabezado de marca)
+  whatsappNumber: '5493876856402',
+  whatsappDisplay: '+54 9 387 685-6402',
+  whatsappConfigured: true,
 
   coverageZones: [
     'Zona Sur (Limache, Santa Ana, El Tribuno, Intersindical, San Remo, San Luis)',

@@ -17,12 +17,14 @@ const IS_PROD = process.env.NODE_ENV === 'production' || Boolean(process.env.K_S
 // Fuente de verdad de cotización y configuración pública (sin secretos ni claves en frontend)
 const DOLAR_BLUE_ARS = Number.parseFloat(process.env.DOLAR_BLUE_ARS || '1705') || 1705;
 const DOLAR_BLUE_DATE = sanitizeEnvLabel(process.env.DOLAR_BLUE_DATE, '23/12/2026');
-const RAW_WA_NUMBER = String(process.env.WHATSAPP_NUMBER || '').replace(/[^\d]/g, '');
+const DEFAULT_WA_NUMBER = '5493876856402';
+const DEFAULT_WA_DISPLAY = '+54 9 387 685-6402';
+const RAW_WA_NUMBER = String(process.env.WHATSAPP_NUMBER || DEFAULT_WA_NUMBER).replace(/[^\d]/g, '');
 const WA_CONFIGURED = /^\d{10,15}$/.test(RAW_WA_NUMBER);
-const WHATSAPP_NUMBER = WA_CONFIGURED ? RAW_WA_NUMBER : '5493870000000';
+const WHATSAPP_NUMBER = WA_CONFIGURED ? RAW_WA_NUMBER : DEFAULT_WA_NUMBER;
 const WHATSAPP_DISPLAY = sanitizeEnvLabel(
   process.env.WHATSAPP_DISPLAY,
-  WA_CONFIGURED ? `+${RAW_WA_NUMBER}` : '+54 9 387 XXX-XXXX (próximamente)'
+  RAW_WA_NUMBER === DEFAULT_WA_NUMBER ? DEFAULT_WA_DISPLAY : `+${RAW_WA_NUMBER}`
 );
 const DEFAULT_PUBLIC_ORIGIN = 'https://forjayveta.cloud.run';
 const TURNSTILE_SECRET_KEY = typeof process.env.TURNSTILE_SECRET_KEY === 'string'

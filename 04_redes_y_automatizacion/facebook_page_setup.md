@@ -7,7 +7,7 @@
 - **Foto de perfil:** `03_web_src/assets/ig-avatar.png` (`1080×1080`)
 - **Portada:** `03_web_src/assets/fb-cover.jpg` (`851×315`)
 - **Imagen Open Graph al compartir la web:** `03_web_src/assets/og-image.jpg` (`1200×630`)
-- **Botón principal de acción (CTA):** `Más información` -> URL de la Landing Page *(o `Enviar mensaje de WhatsApp` cuando compres el número nuevo).*
+- **Botón principal de acción (CTA):** `Más información` -> URL de la Landing Page *(la web abre WhatsApp `+54 9 387 685-6402` con el prefijo `[FORJA Y VETA — Carpintería madera y metal]` para enrutar correctamente en el bot).*
 - **Ubicación / Área de servicio:** `Salta Capital, Salta, Argentina` (sin dirección pública de taller; marcar "Área de servicio" cubriendo Salta Capital, San Lorenzo, Vaqueros y Cerrillos).
 - **Horario:** Lunes a sábado, `09:00 – 19:00`.
 

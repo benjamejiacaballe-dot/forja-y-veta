@@ -22,9 +22,9 @@ Usás **un solo número nuevo de WhatsApp Business** para atender tanto **Forja 
 - **Forja y Veta:** `FV Nuevo lead` | `FV Esperando medidas` | `FV Presupuesto enviado` | `FV Seña recibida` | `FV En obra` | `FV Entregado`
 - **Código Propio:** `CP Consulta nueva` | `CP Diagnóstico 24 h` | `CP Propuesta enviada` | `CP Entregable día 15` | `CP Publicado`
 
-## 4. Cómo Activar el Número en las Dos Webs a la Vez
-Cuando compres la línea nueva (`+54 9 387 ...`), configurás estas variables públicas en **ambos** servicios de Cloud Run (sin subir números privados al código):
-- `WHATSAPP_NUMBER`: formato internacional sin `+` ni espacios (ej. `5493875123456`).
-- `WHATSAPP_DISPLAY`: formato legible (ej. `+54 9 387 512-3456`).
+## 4. Línea Activa y Bot Oficial (WhatsApp Cloud API)
+El número compartido ya está activo en ambos sitios y en el servicio `salta-whatsapp-bot`:
+- `WHATSAPP_NUMBER`: `5493876856402`
+- `WHATSAPP_DISPLAY`: `+54 9 387 685-6402`
 
-La web consulta `/api/public-config` al cargar y activa el botón directo de WhatsApp automáticamente.
+La web consulta `/api/public-config` al cargar y activa el botón directo `https://wa.me/5493876856402?text=...` automáticamente. Para conectar el bot oficial en Meta for Developers, configurá el webhook HTTPS (`/webhook`) del servicio `salta-whatsapp-bot` junto con los secretos `WHATSAPP_PHONE_NUMBER_ID`, `WHATSAPP_ACCESS_TOKEN`, `WHATSAPP_APP_SECRET` y `WHATSAPP_VERIFY_TOKEN` en Cloud Run (nunca en Git).

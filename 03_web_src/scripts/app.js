@@ -327,12 +327,12 @@
     if (footerNote) {
       footerNote.textContent = cfg.whatsappConfigured
         ? `${cfg.handle}  |  WhatsApp ${cfg.whatsappDisplay}`
-        : `${cfg.handle}  |  WhatsApp próximamente`;
+        : `${cfg.handle}  |  WhatsApp ${cfg.whatsappDisplay}`;
     }
     if (waNote) {
       waNote.textContent = cfg.whatsappConfigured
         ? `Abre el chat directo con ${cfg.whatsappDisplay} y el resumen listo.`
-        : 'Mientras configuramos el número nuevo, este botón copia el mensaje completo listo para pegar.';
+        : 'Copia el mensaje completo listo para pegar en WhatsApp.';
     }
     if (waBtn) {
       waBtn.textContent = cfg.whatsappConfigured

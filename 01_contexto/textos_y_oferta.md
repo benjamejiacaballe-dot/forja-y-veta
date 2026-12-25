@@ -21,15 +21,15 @@ Forja y Veta fabrica muebles a medida en madera maciza y acero estructural, leva
 | `estructuras` | Estructuras grandes en la casa | Estructuras | 580 – 1.950 | `$989.000` – `$3.325.000` | Pérgolas, galerías, entrepisos livianos, escaleras y divisiones |
 | `soldadura` | Arreglos de soldadura a domicilio | Soldadura | 45 – 190 | `$77.000` – `$324.000` | Refuerzos, reparaciones y uniones en el lugar (sin puertas ni portones) |
 
-## Datos de Contacto Editables
-- **WhatsApp:** Pendiente de adquisición de línea nueva (`+54 9 387 XXX-XXXX`). Mientras `whatsappConfigured` sea `false` en `siteConfig.js`, la web copia el presupuesto estructurado al portapapeles y muestra un `snackbar` para enviarlo en cuanto cargues el número.
+## Datos de Contacto Activos
+- **WhatsApp Business oficial:** `+54 9 387 685-6402` (`https://wa.me/5493876856402`, compartido con enrutamiento por encabezado de marca).
 - **Horarios sugeridos:** Lunes a sábado, 09:00 a 19:00 (visitas y trabajos a domicilio coordinados previamente).
-- **Dirección:** Sin local ni taller al público — Cobertura en toda Salta Capital.
+- **Modalidad:** Fabricación en taller a puerta cerrada exclusivamente por encargo (sin local al público) — Cobertura en toda Salta Capital.
 
 ## Cómo Actualizar Precios y Contacto
-Abrí `03_web_src/scripts/siteConfig.js` y cambiá:
+Abrí `03_web_src/scripts/siteConfig.js` (o definí las variables de entorno en Cloud Run) y cambiá:
 1. `dolarBlueArs`: poné la cotización vigente del día.
 2. `dolarBlueDate`: fecha de actualización.
-3. `whatsappNumber`: formato internacional sin `+` ni espacios (ejemplo: `5493875123456`).
-4. `whatsappDisplay`: cómo se muestra al usuario (ejemplo: `+54 9 387 512-3456`).
-5. `whatsappConfigured`: cambiá de `false` a `true`.
+3. `whatsappNumber`: formato internacional sin `+` ni espacios (`5493876856402`).
+4. `whatsappDisplay`: cómo se muestra al usuario (`+54 9 387 685-6402`).
+5. `whatsappConfigured`: `true`.
